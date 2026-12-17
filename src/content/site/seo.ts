@@ -8,9 +8,9 @@ import type { SeoContent } from "../types";
 export const seoContent: Record<Locale, SeoContent> = {
   uk: {
     home: {
-      title: "Створення сайтів і лендінгів під ключ — від $390 | MIROFORM",
+      title: "Створення сайтів і лендінгів під ключ  | MIROFORM",
       description:
-        "Розробка сайтів і лендінгів під ключ для бізнесу: дизайн, розробка, AI та Telegram-інтеграції. Лендінг від $390, запуск від 7 днів, фіксована ціна в договорі.",
+        "Розробка сайтів і лендінгів під ключ для бізнесу: дизайн, розробка, AI та Telegram-інтеграції. Лендінг від 7 днів, фіксована ціна в договорі.",
     },
     privacy: { title: "Політика конфіденційності — MIROFORM", description: "Як MIROFORM збирає, використовує та захищає персональні дані відвідувачів сайту." },
     brief: { title: "Бриф — MIROFORM", description: "Анкета для нового проєкту MIROFORM: цілі, структура, функціонал, контент, терміни та бюджет." },
@@ -20,7 +20,7 @@ export const seoContent: Record<Locale, SeoContent> = {
     home: {
       title: "Turnkey Website & Landing Page Development — MIROFORM",
       description:
-        "Turnkey websites and landing pages for business: design, development, AI and Telegram integrations. Landing pages from $990, launch in as little as 7 days.",
+        "Turnkey websites and landing pages for business: design, development, AI and Telegram integrations. Landing pages from $250, launch in as little as 7 days.",
     },
     privacy: { title: "Privacy Policy — MIROFORM", description: "How MIROFORM collects, uses and protects the personal data of website visitors." },
     brief: { title: "Project Brief — MIROFORM", description: "Project questionnaire for MIROFORM: goals, structure, features, content, timeline and budget." },

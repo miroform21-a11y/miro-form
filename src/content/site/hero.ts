@@ -14,7 +14,7 @@ const stack: HeroContent["stack"] = [
 
 export const heroContent: Record<Locale, HeroContent> = {
   uk: {
-    eyebrow: "МИ СТВОРЮЄМО",
+    eyebrow: "СТВОРЮЄМО",
     title: ["Сайти, які", "продають —", "а не просто", "існують"],
     lead: ["Дизайн, розробка й AI-рішення під ключ.", "Від ідеї до першої заявки — від 7 днів."],
     cta: { label: "Обговорити проєкт", href: "#contact" },
