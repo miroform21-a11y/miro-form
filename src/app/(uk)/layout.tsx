@@ -4,6 +4,7 @@ import { fontVariables } from "../fonts";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Preloader } from "@/components/ui/Preloader";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Clarity } from "@/components/ui/Clarity";
 import { ogImage, siteJsonLd, siteName, siteUrl } from "@/lib/seo";
 
 /** Defaults for every Ukrainian route; indexable pages override title/description/canonical via pageMetadata(). */
@@ -35,6 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <SmoothScroll />
         {children}
         <JsonLd data={siteJsonLd} />
+        <Clarity />
       </body>
     </html>
   );

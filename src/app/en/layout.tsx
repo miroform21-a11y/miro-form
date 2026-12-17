@@ -4,6 +4,7 @@ import { fontVariables } from "../fonts";
 import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Preloader } from "@/components/ui/Preloader";
 import { JsonLd } from "@/components/ui/JsonLd";
+import { Clarity } from "@/components/ui/Clarity";
 import { ogImageEn, siteJsonLdEn, siteName, siteUrl } from "@/lib/seo";
 
 /**
@@ -36,6 +37,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
         <SmoothScroll />
         {children}
         <JsonLd data={siteJsonLdEn} />
+        <Clarity />
       </body>
     </html>
   );
