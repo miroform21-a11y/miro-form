@@ -277,19 +277,11 @@ const briefStepsSource: BriefStepSource[] = [
   {
     id: "budget",
     number: "07",
-    title: "Бюджет і терміни",
+    title: "Терміни",
     hint: "Орієнтири, щоб запропонувати реалістичне рішення.",
     // lime on desktop, blue (the colour of the background render) on phones
     notice: { icon: "card", text: "У MIROFORM є гнучка оплата частинами до 12 місяців. Деталі на консультації.", mobileTone: "blue" },
     fields: [
-      {
-        key: "budget",
-        type: "choice",
-        label: "Орієнтовний бюджет проєкту",
-        required: true,
-        options: ["до $800", "$800–1600", "$1600–4000", "$4000+", "Оплата частинами", "Потрібна консультація"],
-        default: "$800–1600",
-      },
       {
         key: "deadline",
         type: "choice",

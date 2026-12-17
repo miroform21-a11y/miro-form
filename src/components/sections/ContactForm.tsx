@@ -33,8 +33,8 @@ function Chip({
   selected: boolean;
   onClick: () => void;
   children: string;
-  /** "type" / "budget" — the Contacts chips from Figma; "option" — popup service choice */
-  variant: "type" | "budget" | "option";
+  /** "type" — the Contacts project-type chips from Figma; "option" — popup service choice */
+  variant: "type" | "option";
 }) {
   if (variant === "option") {
     return (
@@ -52,14 +52,13 @@ function Chip({
     );
   }
   // Figma: idle chips are 43px tall (1px border), the selected chip has no border and is 39px tall
-  const pad = variant === "type" ? "px-[18px]" : "pr-[18px] pl-5";
   return (
     <button
       type="button"
       role="radio"
       aria-checked={selected}
       onClick={onClick}
-      className={`flex items-center rounded-full text-[14px] leading-body whitespace-nowrap transition-[background-color,border-color,color] duration-300 ${pad} ${
+      className={`flex items-center rounded-full text-[14px] leading-body whitespace-nowrap transition-[background-color,border-color,color] duration-300 px-[18px] ${
         selected ? "h-[39px] bg-lime text-ink-2" : "h-[43px] border border-white/18 bg-white/4 text-white hover:border-white/35 hover:bg-white/8"
       }`}
     >
@@ -79,7 +78,7 @@ function FieldError({ id, text }: { id: string; text?: string }) {
 
 type ContactFormProps = {
   /**
-   * "section"  — the form in Contacts (as in Figma: project type + budget);
+   * "section"  — the form in Contacts (project type; the Figma budget chips were removed);
    * "modal"    — popup from a Services / Pricing card: titled after the service, user picks the concrete service;
    * "question" — popup from the FAQ card: question + contact
    */
@@ -93,7 +92,7 @@ type ContactFormProps = {
 
 export function ContactForm({ variant = "section", preset = { direction: "web" }, locale = "uk", content = siteContent[locale].forms }: ContactFormProps) {
   const t = content;
-  const { projectTypes, budgets, defaultBudget, directions } = t.options;
+  const { projectTypes, directions } = t.options;
   const section = variant === "section";
   const question = variant === "question";
   const id = section ? "lead" : `modal-${variant}`;
@@ -106,7 +105,6 @@ export function ContactForm({ variant = "section", preset = { direction: "web" }
   const [contact, setContact] = useState("");
   const [projectType, setProjectType] = useState<string>(projectTypes[0]);
   const [option, setOption] = useState<string | undefined>(preset.option);
-  const [budget, setBudget] = useState<string>(defaultBudget);
   const [message, setMessage] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -129,7 +127,7 @@ export function ContactForm({ variant = "section", preset = { direction: "web" }
         question
           ? { kind: "question", contact: contact.trim(), message: message.trim() }
           : section
-            ? { kind: "lead", name: name.trim(), contact: contact.trim(), option: projectType, budget, message: message.trim() }
+            ? { kind: "lead", name: name.trim(), contact: contact.trim(), option: projectType, message: message.trim() }
             : { kind: "lead", name: name.trim(), contact: contact.trim(), direction: title, option, message: message.trim() },
         trap,
         locale,
@@ -234,29 +232,16 @@ export function ContactForm({ variant = "section", preset = { direction: "web" }
       )}
 
       {section && (
-        <>
-          <fieldset className="flex flex-col gap-3 md:gap-4">
-            <legend className={legendClass}>{t.projectType}</legend>
-            <div role="radiogroup" aria-label={t.projectType} className="flex flex-wrap items-start gap-2 md:max-w-[420px]">
-              {projectTypes.map((t) => (
-                <Chip key={t} variant="type" selected={projectType === t} onClick={() => setProjectType(t)}>
-                  {t}
-                </Chip>
-              ))}
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend className={legendClass}>{t.budget}</legend>
-            <div role="radiogroup" aria-label={t.budget} className="flex flex-wrap items-start gap-2">
-              {budgets.map((b) => (
-                <Chip key={b} variant="budget" selected={budget === b} onClick={() => setBudget(b)}>
-                  {b}
-                </Chip>
-              ))}
-            </div>
-          </fieldset>
-        </>
+        <fieldset className="flex flex-col gap-3 md:gap-4">
+          <legend className={legendClass}>{t.projectType}</legend>
+          <div role="radiogroup" aria-label={t.projectType} className="flex flex-wrap items-start gap-2 md:max-w-[420px]">
+            {projectTypes.map((t) => (
+              <Chip key={t} variant="type" selected={projectType === t} onClick={() => setProjectType(t)}>
+                {t}
+              </Chip>
+            ))}
+          </div>
+        </fieldset>
       )}
 
       <div>

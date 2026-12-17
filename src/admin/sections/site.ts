@@ -555,16 +555,8 @@ export const siteSections: SectionDef[] = [
     fields: [
       note("Разделы «Контактная форма» и «Всплывающие формы» хранят тексты вместе: сохранение одного раздела сохраняет и несохранённые правки другого.", "warn"),
       t("sectionTitle", "Заголовок формы"),
-      group("Поля", [t("name", "Имя"), t("contact", "Телефон / мессенджер"), t("projectType", "Тип проекта"), t("budget", "Бюджет"), t("message", "Сообщение")]),
+      group("Поля", [t("name", "Имя"), t("contact", "Телефон / мессенджер"), t("projectType", "Тип проекта"), t("message", "Сообщение")]),
       { kind: "strings", path: "options.projectTypes", label: "Варианты «Тип проекта»", min: 1, max: 8, softMax: 24, itemLabel: "вариант" },
-      { kind: "strings", path: "options.budgets", label: "Варианты «Бюджет»", min: 1, max: 6, softMax: 16, itemLabel: "вариант" },
-      {
-        kind: "select",
-        path: "options.defaultBudget",
-        label: "Бюджет по умолчанию",
-        required: true,
-        options: (ctx) => (ctx.parent as SiteContent["forms"]).options.budgets.map((b) => ({ value: b, label: b })),
-      },
       group("Кнопка и сообщения", [t("sendLead", "Кнопка отправки"), t("sending", "Кнопка во время отправки"), t("nameError", "Ошибка: нет имени"), t("error", "Ошибка отправки"), t("sentLead", "Успех — заголовок"), t("sentNote", "Успех — пояснение")]),
       group("Согласие", [t("consent", "Текст перед ссылкой"), t("privacy", "Текст ссылки"), { kind: "href", path: "privacyHref", label: "Ссылка на политику" }]),
       note("Ошибки формата телефона / Telegram и проверка на сервере остаются в коде. Варианты заявки сервер проверяет по данным сайта — в демо-режиме заявки не отправляются."),

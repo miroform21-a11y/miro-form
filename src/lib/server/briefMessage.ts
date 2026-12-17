@@ -38,7 +38,7 @@ const SECTIONS: Section[] = [
   },
   { title: "Цілі та функції сайту", keys: ["goals", "goals_other", "features", "languages", "features_other", "support"] },
   { title: "Стиль і матеріали", keys: ["likes", "dislikes", "design_wishes", "materials", "materials_other", "materials_wishes"] },
-  { title: "Бюджет і терміни", keys: ["budget", "deadline", "deadline_date", "extra"] },
+  { title: "Терміни", keys: ["budget", "deadline", "deadline_date", "extra"] },
 ];
 
 /** Short field names for reading on a phone (the form keeps its full questions). */

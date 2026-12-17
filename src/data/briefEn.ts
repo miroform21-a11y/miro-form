@@ -203,20 +203,11 @@ const briefStepsEnSource: BriefStepSource[] = [
   {
     id: "budget",
     number: "07",
-    title: "Budget and timeline",
+    title: "Timeline",
     hint: "Guidelines that help us suggest a realistic solution.",
     // lime on desktop, blue (the colour of the background render) on phones
     notice: { icon: "card", text: "MIROFORM offers flexible installment plans for up to 12 months. Details during the consultation.", mobileTone: "blue" },
     fields: [
-      {
-        key: "budget",
-        type: "choice",
-        label: "Approximate project budget",
-        required: true,
-        // the same ranges as the home page form (data/leads.ts) and the Ukrainian brief
-        options: ["Up to $800", "$800–1600", "$1600–4000", "$4000+", "Installment payments", "I need a consultation"],
-        default: "$800–1600",
-      },
       {
         key: "deadline",
         type: "choice",
