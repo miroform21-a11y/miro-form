@@ -1,49 +1,59 @@
 import Image from "next/image";
 import { LiveChat } from "./LiveChat";
-import { SectionHead, darkInner, darkOuter } from "./parts";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHead, darkInner, darkOuter, darkRadius } from "./parts";
 
 /** «Зміни без програміста» (Figma 479:2015): dark sheet, editor mock on the left, live assistant on the right. */
 export function AiChanges() {
   return (
-    <section id="how" className={`${darkOuter} pt-10 pb-5 scroll-mt-6`}>
-      <div className={`relative overflow-hidden rounded-[48px] bg-ink pt-[60px] pb-[60px] max-md:rounded-[32px] ${darkInner}`}>
+    <section id="how" className={`${darkOuter} scroll-mt-6 pt-14 md:pt-[100px] lg:pt-10 lg:pb-5`}>
+      <div className={`relative overflow-hidden bg-ink pt-10 pb-5 md:pt-14 md:pb-10 lg:pt-[60px] lg:pb-[60px] ${darkRadius} ${darkInner}`}>
         <SectionHead
           tone="dark"
           tag="Зміни без програміста"
           title={
             <>
-              Нова ціна — асистент
+              Нова ціна — <span className="max-md:hidden">асистент</span>
               <br />
-              знає за 2 хвилини
+              <span className="max-md:hidden">знає </span>за 2 хвилини
             </>
           }
-          titleClassName="lg:text-[clamp(32px,3.9vw,56px)]"
+          titleClassName="md:!text-[44px] lg:!text-[56px]"
+          hideTagMobile
           lead="Ціни, акції, графік і тон — оновлюєте у кабінеті або одним повідомленням нам. Без програміста й без очікування."
+          leadMobile={
+            <>
+              Ціни, акції й графік — одним
+              <br />
+              повідомленням, без програміста.
+            </>
+          }
         />
 
-        <div className="mt-14 grid grid-cols-2 gap-5 max-lg:grid-cols-1">
-          <div className="overflow-hidden rounded-[32px] max-lg:mx-auto max-lg:w-full max-lg:max-w-[620px]">
+        <div className="mt-8 grid grid-cols-1 gap-4 md:mt-[44px] lg:mt-14 lg:grid-cols-2 lg:gap-5">
+          <Reveal className="overflow-hidden rounded-[42px] max-md:hidden lg:rounded-[36.5px]">
             <Image src="/images/ai/editor-canvas.svg" alt="Редактор асистента: оновлення ціни в базі знань" width={620} height={712} className="h-auto w-full" />
-          </div>
+          </Reveal>
 
-          <div id="live-chat" className="scroll-mt-24 rounded-[32px] border border-white/8 bg-white/6 p-10 max-lg:mx-auto max-lg:w-full max-lg:max-w-[620px] max-sm:p-4">
-            <p className="flex items-center gap-2.5 font-pixel text-[10px] text-lime">
+          <Reveal delay={80} id="live-chat" className="scroll-mt-24 rounded-[32px] border border-white/8 bg-white/6 px-[11px] pt-[23px] pb-6 md:rounded-[37px] md:p-[45px] lg:rounded-[32px] lg:p-[39px]">
+            <p className="flex items-center gap-2.5 font-pixel text-[10px] text-lime max-md:px-2">
               <span className="size-2 rounded-full bg-lime shadow-[0_0_12px_#aeee05]" />
               ЖИВИЙ ПРИКЛАД
             </p>
-            <h3 className="mt-4 font-display text-[24px] leading-[1.2] font-semibold text-white max-sm:text-[21px]">
+            <h3 className="mt-4 font-display text-[21px] leading-[1.2] font-semibold text-white max-md:px-2 md:mt-5 md:text-[28px] lg:mt-4 lg:text-[24px]">
               Спитайте асистента
               <br />
               що завгодно
             </h3>
-            <p className="mt-3 max-w-[500px] font-body text-[15px] leading-[1.5] text-white/60">
-              Це справжній асистент, а не картинка — він відповідає наживо, як на сайтах наших клієнтів.
+            <p className="mt-[11px] max-w-[290px] font-body text-[14px] leading-[1.5] text-white/60 max-md:px-2 md:mt-4 md:max-w-[460px] md:text-[17.5px] lg:mt-3 lg:max-w-[400px] lg:text-[15px]">
+              <span className="md:hidden">Справжній асистент — відповідає наживо, як на сайтах клієнтів.</span>
+              <span className="max-md:hidden">Це справжній асистент, а не картинка — він відповідає наживо, як на сайтах наших клієнтів.</span>
             </p>
-            <div className="mt-6">
+            <div className="mt-5 md:mt-7 lg:mt-6">
               <LiveChat />
             </div>
-            <p className="mt-5 text-center font-pixel text-[9px] text-white/40">↑ ПИШІТЬ — ЦЕ ЖИВИЙ ЧАТ</p>
-          </div>
+            <p className="mt-[18px] font-pixel text-[9px] text-white/40 max-md:px-2 md:mt-6 md:text-[10.5px] lg:mt-[22px] lg:text-[9px]">↑ ПИШІТЬ — ЦЕ ЖИВИЙ ЧАТ</p>
+          </Reveal>
         </div>
       </div>
     </section>

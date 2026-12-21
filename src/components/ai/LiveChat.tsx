@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ASK_EVENT } from "./parts";
 
@@ -104,19 +105,19 @@ export function LiveChat() {
   const all: Turn[] = [{ role: "assistant", content: GREETING }, ...turns];
 
   return (
-    <div className="flex h-[440px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0a0a0a] max-sm:h-[500px]">
-      <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-5 max-sm:px-4">
-        <span className="grid size-9 place-items-center rounded-full bg-lime font-display text-[14px] font-bold text-ink-2">M</span>
+    <div className="flex h-[548px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0a0a0a] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]">
+      <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-[19px] md:h-[79px] md:px-[22px]">
+        <Image src="/images/ai/ig-avatar.png" alt="" width={72} height={72} className="size-9 shrink-0 rounded-full object-cover md:size-[42px] lg:size-9" />
         <span className="flex min-w-0 flex-col gap-1">
-          <span className="truncate font-display text-[13px] font-semibold text-white max-sm:text-[12px]">MIROFORM · AI-асистент</span>
-          <span className="flex items-center gap-1.5 font-body text-[12px] text-lime">
+          <span className="truncate font-display text-[13px] font-semibold text-white md:text-[15px] lg:text-[13px]">MIROFORM · AI-асистент</span>
+          <span className="flex items-center gap-1.5 font-body text-[12px] text-lime/90 md:text-[14px] lg:text-[12px]">
             <span className="size-[7px] rounded-full bg-lime" />
             онлайн · відповідає за 2 сек
           </span>
         </span>
       </div>
 
-      <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-5 py-4 [scrollbar-width:thin]" aria-live="polite">
+      <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:thin] md:px-[22px] lg:px-[19px]" aria-live="polite">
         {all.map((t, i) =>
           t.role === "assistant" && !t.content ? (
             <span key={i} className="flex w-fit gap-1 rounded-[18px] bg-white/8 px-4 py-[15px]" aria-label="Асистент друкує">
@@ -127,7 +128,7 @@ export function LiveChat() {
           ) : (
             <p
               key={i}
-              className={`w-fit max-w-[85%] rounded-[18px] px-4 py-3 font-body text-[14px] leading-[1.45] [&_b]:font-bold ${
+              className={`w-fit max-w-[250px] rounded-[18px] px-4 py-3 font-body text-[14px] leading-[1.45] md:max-w-[420px] md:text-[16.3px] lg:max-w-[362px] lg:text-[14px] [&_b]:font-bold ${
                 t.role === "user" ? "ml-auto bg-lime text-ink-2" : "bg-white/8 text-white"
               }`}
             >
@@ -137,21 +138,21 @@ export function LiveChat() {
         )}
       </div>
 
-      <div className="shrink-0 px-5 pb-5">
-        <div className="-mx-5 mb-3 flex gap-2 overflow-x-auto px-5 [scrollbar-width:none] sm:flex-wrap">
+      <div className="shrink-0 px-[13px] pb-[16px] md:px-[22px] md:pb-6 lg:px-[19px] lg:pb-5">
+        <div className="mb-3 flex flex-wrap gap-2">
           {CHIPS.map((c) => (
             <button
               key={c}
               type="button"
               disabled={busy}
               onClick={() => void ask(c)}
-              className="shrink-0 rounded-full border border-lime/50 px-3 py-2 font-body text-[12px] whitespace-nowrap text-lime transition-colors hover:bg-lime/10 disabled:opacity-50"
+              className="shrink-0 rounded-full border border-lime/50 px-3 py-2 font-body text-[12px] whitespace-nowrap text-lime md:text-[14px] lg:text-[12px] transition-colors hover:bg-lime/10 disabled:opacity-50"
             >
               {c}
             </button>
           ))}
         </div>
-        <form onSubmit={submit} className="flex h-12 items-center gap-2 rounded-full border border-white/12 bg-white/6 pr-1.5 pl-5">
+        <form onSubmit={submit} className="flex h-12 items-center md:h-14 lg:h-12 gap-2 rounded-full border border-white/12 bg-white/6 pr-1.5 pl-5">
           <label htmlFor="ai-live-input" className="sr-only">
             Ваше питання асистенту
           </label>
@@ -163,7 +164,7 @@ export function LiveChat() {
             maxLength={1500}
             autoComplete="off"
             placeholder="Напишіть своє питання…"
-            className="min-w-0 flex-1 bg-transparent font-body text-[16px] text-white outline-none placeholder:text-white/40 sm:text-[14px]"
+            className="min-w-0 flex-1 bg-transparent font-body text-[16px] text-white outline-none placeholder:text-white/40 lg:text-[14px]"
           />
           <button
             type="submit"

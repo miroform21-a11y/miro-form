@@ -1,10 +1,13 @@
 import Image from "next/image";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead, wrap } from "./parts";
 
-/** «Запуск + кабінет» (Figma 469:14): timeline + cabinet + install snippet, exported as one board. */
+const alt = "Запуск за 4 кроки: бриф, навчання, демо, запуск; кабінет з розмовами та заявками; один рядок коду на будь-якому сайті";
+
+/** «Запуск + кабінет» (Figma 469:14): timeline + cabinet + install snippet; each frame's board is exported as is. */
 export function AiLaunch() {
   return (
-    <section id="launch" className={`${wrap} pt-[60px] pb-5 scroll-mt-6`}>
+    <section id="launch" className={`${wrap} scroll-mt-6 pt-14 md:pt-[100px] lg:pt-[60px] lg:pb-5`}>
       <SectionHead
         tone="light"
         tag="Запуск"
@@ -15,19 +18,18 @@ export function AiLaunch() {
             Розмови — під рукою
           </>
         }
+        titleClassName="max-md:!text-[27px]"
         lead="Ви присилаєте ціни й відповіді на часті питання — ми налаштовуємо асистента й додаємо один рядок коду на сайт."
+        leadMobile={null}
         leadWidth={317}
+        leadWidthTablet={490}
         className="lg:pr-[63px]"
       />
-      <div className="mt-14 max-lg:-mx-[clamp(20px,6.25vw,90px)] max-lg:overflow-x-auto max-lg:px-[clamp(20px,6.25vw,90px)] max-lg:[scrollbar-width:none]">
-        <Image
-          src="/images/ai/launch-board.svg"
-          alt="Запуск за 4 кроки: бриф, навчання, демо, запуск; кабінет з розмовами та заявками; один рядок коду на будь-якому сайті"
-          width={1260}
-          height={754}
-          className="h-auto w-full max-lg:w-[960px] max-lg:max-w-none"
-        />
-      </div>
+      <Reveal className="mt-7 md:mt-[65px] lg:mt-14">
+        <Image src="/images/ai/launch-board-m.svg" alt={alt} width={350} height={1068} className="h-auto w-full md:hidden" />
+        <Image src="/images/ai/launch-board-t.svg" alt={alt} width={754} height={1019} className="h-auto w-full max-md:hidden lg:hidden" />
+        <Image src="/images/ai/launch-board.svg" alt={alt} width={1260} height={754} className="h-auto w-full max-lg:hidden" />
+      </Reveal>
     </section>
   );
 }

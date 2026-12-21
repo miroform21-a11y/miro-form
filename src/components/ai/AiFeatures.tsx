@@ -1,7 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { SectionTag } from "@/components/ui/SectionTag";
-import { h2Light, wrap } from "./parts";
+import { Reveal } from "@/components/ui/Reveal";
+import { SectionHead, wrap } from "./parts";
+import { ScaleBox } from "./motion";
 
 type Card = { id: string; title: [string, string]; text: string; bg: string; dark?: boolean; textW: number; visual: ReactNode };
 
@@ -11,7 +12,7 @@ const cards: Card[] = [
   {
     id: "F-01",
     title: ["Відповідає", "за 3 секунди"],
-    text: "Знає ваш сайт: ціни, терміни, доставку, графік — і відповідає по суті.",
+    text: "Знає ваш сайт: ціни, терміни, доставку, графік — і відповідає по\u00a0суті.",
     bg: "#050505",
     dark: true,
     textW: 278,
@@ -105,59 +106,52 @@ const cards: Card[] = [
   },
 ];
 
-/** «Можливості (бенто)» (Figma 453:16): heading with the inline avatar pill and the 3×2 spec grid. */
+/** «Можливості (бенто)» (Figma 453:16): heading with the inline avatar pill; 3 / 2 / 1 columns at 1440 / 834 / 390. */
 export function AiFeatures() {
   return (
-    <section id="features" className={`${wrap} pt-[50px] pb-[10px]`}>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-        <div className="min-w-0">
-          <SectionTag tone="light">Можливості</SectionTag>
-          <h2 className={`mt-[19px] -ml-[0.06em] ${h2Light}`}>
+    <section id="features" className={`${wrap} pt-8 md:pt-[100px] lg:pt-[50px] lg:pb-[10px]`}>
+      <SectionHead
+        tone="light"
+        tag="Можливості"
+        title={
+          <>
             Уміє все, що робить
             <br />
-            <span className="inline-flex items-center gap-[0.31em] pl-[0.06em]">
-              <span aria-hidden="true" className="inline-flex h-[60px] w-[176px] shrink-0 items-center gap-3 rounded-full border-[1.5px] border-ink-2/15 bg-white pl-[10.5px] shadow-[0_8px_20px_rgba(0,0,0,0.08)] max-md:h-[44px] max-md:w-[132px] max-md:gap-2 max-md:pl-2">
-                <span className="grid size-10 place-items-center rounded-full bg-[#29a1eb] max-md:size-[30px]">
-                  <Image src="/images/ai/pill-tg.svg" alt="" width={18} height={18} />
+            <span className="inline-flex items-center gap-[11px] pl-[0.06em] md:gap-[19px] lg:gap-5">
+              <span
+                aria-hidden="true"
+                className="inline-flex h-[33px] w-[96.8px] shrink-0 items-center gap-[7px] rounded-full border border-ink-2/15 bg-white pl-[5.8px] shadow-[0_8px_20px_rgba(0,0,0,0.08)] md:h-[45px] md:w-[132px] md:gap-[9px] md:pl-2 lg:h-[60px] lg:w-[176px] lg:gap-3 lg:border-[1.5px] lg:pl-[10.5px]"
+              >
+                <span className="grid size-[22px] place-items-center rounded-full bg-[#29a1eb] md:size-[30px] lg:size-10">
+                  <Image src="/images/ai/pill-tg.svg" alt="" width={18} height={18} className="size-[10px] md:size-[14px] lg:size-[18px]" />
                 </span>
-                <span className="grid size-10 place-items-center rounded-full bg-lime font-display text-[12px] font-bold text-ink-2 max-md:size-[30px] max-md:text-[10px]">AI</span>
-                <Image src="/images/avatars/client-2.jpg" alt="" width={40} height={40} className="size-10 rounded-full object-cover max-md:size-[30px]" />
+                <span className="grid size-[22px] place-items-center rounded-full bg-lime font-display text-[6.6px] font-bold text-ink-2 md:size-[30px] md:text-[9px] lg:size-10 lg:text-[12px]">AI</span>
+                <Image src="/images/avatars/client-2.jpg" alt="" width={40} height={40} className="size-[22px] rounded-full object-cover md:size-[30px] lg:size-10" />
               </span>
               менеджер
             </span>
-          </h2>
-        </div>
-        <div className="shrink-0 lg:pt-[52px]" style={{ width: "100%", maxWidth: 380 }}>
-          <p aria-hidden="true" className="h-[46px] font-display text-[40px] leading-none font-bold text-[#8cbf05]">
-            “
-          </p>
-          <p className="font-body text-[15.5px] leading-[1.6] text-ink-2/62">
-            Шість навичок, які входять у кожен тариф. Без доплат за функції й без «а це вже за окрему ціну».
-          </p>
-        </div>
-      </div>
+          </>
+        }
+        lead="Шість навичок, які входять у кожен тариф. Без доплат за функції й без «а це вже за окрему ціну»."
+        leadMobile="Шість навичок у кожному тарифі"
+      />
 
-      <ul className="mt-[57px] grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-md:-mx-[20px] max-md:flex max-md:snap-x max-md:snap-mandatory max-md:gap-3 max-md:overflow-x-auto max-md:px-5 max-md:[scrollbar-width:none]">
-        {cards.map((c) => (
-          <li
-            key={c.id}
-            className="relative h-[340px] overflow-hidden rounded-[32px] max-md:w-[320px] max-md:shrink-0 max-md:snap-center"
-            style={{ background: c.bg }}
-          >
-            <p className={`absolute top-[39px] left-[39px] font-pixel text-[8.86px] tracking-[0.02em] ${c.dark ? "text-white/50" : "text-[#050505]/50"}`}>{c.id}</p>
-            {c.visual}
-            <h3 className={`absolute top-[183px] left-[39px] font-display text-[23.6px] leading-[1.22] font-semibold ${c.dark ? "text-white" : "text-[#050505]"}`}>
-              {c.title[0]}
-              <br />
-              {c.title[1]}
-            </h3>
-            <p
-              className={`absolute top-[252px] left-[39px] pr-[30px] font-body text-[14.77px] leading-[1.52] ${c.dark ? "text-white/62" : "text-[#050505]/62"}`}
-              style={{ maxWidth: c.textW + 30 }}
-            >
-              {c.text}
-            </p>
-          </li>
+      <ul className="mt-[14px] grid grid-cols-1 gap-3 md:mt-10 md:grid-cols-2 md:gap-4 lg:mt-[57px] lg:grid-cols-3">
+        {cards.map((c, i) => (
+          <Reveal as="li" key={c.id} delay={(i % 3) * 80}>
+            <ScaleBox w={409.33} h={340} className="rounded-[27.4px] md:rounded-[29px] lg:rounded-[32px]" style={{ background: c.bg }}>
+              <p className={`absolute top-[39px] left-[39px] font-pixel text-[8.86px] tracking-[0.02em] ${c.dark ? "text-white/50" : "text-[#050505]/50"}`}>{c.id}</p>
+              {c.visual}
+              <h3 className={`absolute top-[183px] left-[39px] font-display text-[23.6px] leading-[1.22] font-semibold ${c.dark ? "text-white" : "text-[#050505]"}`}>
+                {c.title[0]}
+                <br />
+                {c.title[1]}
+              </h3>
+              <p className={`absolute top-[252px] left-[39px] font-body text-[14.77px] leading-[1.52] ${c.dark ? "text-white/62" : "text-[#050505]/62"}`} style={{ width: c.textW }}>
+                {c.text}
+              </p>
+            </ScaleBox>
+          </Reveal>
         ))}
       </ul>
     </section>

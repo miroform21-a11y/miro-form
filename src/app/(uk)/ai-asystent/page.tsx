@@ -25,6 +25,8 @@ export const metadata: Metadata = pageMetadata({
 export default function AiAssistantPage() {
   return (
     <div className="overflow-x-clip bg-white text-ink-2">
+      {/* this page has its own inline live chat: hide the site-wide floating agent widget here */}
+      <style>{`[data-mf-agent]{display:none!important}`}</style>
       <main>
         <AiHero />
         <AiProblem />

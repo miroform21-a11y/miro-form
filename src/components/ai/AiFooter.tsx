@@ -6,21 +6,21 @@ import { wrap } from "./parts";
 export function AiFooter() {
   const link = "transition-colors hover:text-ink-2";
   return (
-    <footer className={`${wrap} pt-[60px] pb-[38px]`}>
+    <footer className={`${wrap} pt-12 pb-[38px] md:pt-16 lg:pt-14`}>
       <div className="h-px bg-ink-2/10" />
-      <div className="mt-[30px] flex items-center justify-between gap-6 max-lg:flex-col max-lg:items-start">
-        <div className="flex items-center gap-[46px] max-sm:flex-col max-sm:items-start max-sm:gap-4">
+      <div className="mt-7 flex flex-col items-start gap-5 md:flex-row md:items-center md:justify-between md:gap-6">
+        <div className="flex flex-col items-start gap-4 md:flex-row md:items-center md:gap-6 lg:gap-[46px]">
           <a href="/" aria-label="MIROFORM — на головну">
-            <Image src="/images/hero/logo.png" alt="MIROFORM" width={120} height={52} className="h-[52px] w-auto brightness-0" />
+            <Image src="/images/ai/logo-dark.png" alt="MIROFORM" width={755} height={330} className="h-[41.6px] w-auto md:h-[46.8px] lg:h-[52px]" />
           </a>
-          <p className="font-body text-[14px] text-ink-2/60">
+          <p className="font-body text-[13px] whitespace-nowrap text-ink-2/60 md:text-[14px]">
             AI-асистент — продукт студії{" "}
             <a href="https://miro-form.com" className="underline-offset-2 hover:underline">
               MIROFORM®
             </a>
           </p>
         </div>
-        <nav aria-label="Посилання" className="flex flex-wrap items-center gap-x-8 gap-y-3 font-body text-[14px] text-ink-2/60">
+        <nav aria-label="Посилання" className="flex flex-wrap items-center gap-x-6 gap-y-3 whitespace-nowrap font-body md:flex-nowrap md:gap-x-5 lg:gap-x-8 text-[13px] text-ink-2/60 md:text-[14px] lg:gap-x-8">
           <a href={socialLinks.telegram} target="_blank" rel="noopener noreferrer" className={link}>
             Telegram
           </a>

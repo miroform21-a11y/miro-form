@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SectionHead, wrap } from "./parts";
+import { Carousel } from "./Carousel";
+import { ScaleBox } from "./motion";
 
 type Brand = {
   name: string;
@@ -126,10 +128,10 @@ function Widget({ b }: { b: Brand }) {
   );
 }
 
-/** «Під ваш бренд (градієнт)» (Figma 463:290): three brand-styled widgets, the middle one "selected". */
+/** «Під ваш бренд (градієнт)» (Figma 463:290): three brand-styled widgets, the middle one "selected"; a carousel below 1024. */
 export function AiBrand() {
   return (
-    <section className={`${wrap} pt-[90px] pb-[66px]`}>
+    <section className={`${wrap} pt-14 md:pt-[100px] lg:pt-[90px] lg:pb-[66px]`}>
       <SectionHead
         tone="light"
         tag="Під ваш бренд"
@@ -137,20 +139,23 @@ export function AiBrand() {
           <>
             Схожий на ваш
             <br />
-            сайт, а не на шаблон
+            сайт, <span className="max-md:hidden">а </span>не на шаблон
           </>
         }
         lead="Колір, аватар, ім'я та манера спілкування — під ваш бренд. Ніхто не здогадається, що це готовий сервіс."
+        leadMobile={
+          <>
+            Колір, аватар, ім&apos;я й манера —
+            <br />
+            під ваш бренд.
+          </>
+        }
         leadWidth={305}
         className="lg:pr-[75px]"
       />
-      <ul className="mt-14 grid grid-cols-3 gap-6 max-xl:gap-4 max-lg:-mx-[clamp(20px,6.25vw,90px)] max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:px-[clamp(20px,6.25vw,90px)] max-lg:[scrollbar-width:none]">
+      <Carousel label="Приклади асистентів під бренд" start={1} className="mt-10 lg:mt-14">
         {brands.map((b) => (
-          <li
-            key={b.name}
-            className="relative h-[600px] overflow-hidden rounded-[32px] border border-[#050505]/7 max-lg:w-[380px] max-lg:shrink-0 max-lg:snap-center max-md:w-[330px]"
-            style={{ background: b.bg }}
-          >
+          <ScaleBox key={b.name} w={404} h={600} className="rounded-[23px] border border-[#050505]/7 md:rounded-[26px] lg:rounded-[32px]" style={{ background: b.bg }}>
             <div className="absolute top-[43px] left-1/2 -translate-x-1/2">
               <Widget b={b} />
               {b.selected && (
@@ -173,9 +178,9 @@ export function AiBrand() {
                 <span className="rounded-full bg-[#f4f4f2] px-[14px] py-[9px] font-display text-[11px] font-medium text-ink-2">{b.tone}</span>
               </div>
             </div>
-          </li>
+          </ScaleBox>
         ))}
-      </ul>
+      </Carousel>
     </section>
   );
 }

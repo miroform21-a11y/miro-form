@@ -1,49 +1,62 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionTag } from "@/components/ui/SectionTag";
 
 /** Shared layout pieces of the AI-assistant product page (Figma: «MIROFORM · AI-асистент — сторінка (v3)», 1440). */
 
 /** Light sections: 1260px content column at 1440 (90px side padding). */
-export const wrap = "mx-auto w-full max-w-[1440px] px-[clamp(20px,6.25vw,90px)]";
+export const wrap = "mx-auto w-full max-w-[1440px] px-5 md:px-10 lg:px-[90px]";
 
 /** Dark sheets sit 32px inside the page at 1440; their content has 58px inner padding. */
-export const darkOuter = "mx-auto w-full max-w-[1440px] px-[clamp(8px,2.22vw,32px)]";
-export const darkInner = "px-[clamp(20px,4.03vw,58px)]";
+export const darkOuter = "mx-auto w-full max-w-[1440px] px-2 md:px-4 lg:px-8";
+export const darkInner = "px-5 md:px-10 lg:px-[58px]";
+/** Dark sheet corner radius at 390 / 834 / 1440 */
+export const darkRadius = "rounded-[28px] md:rounded-[40px] lg:rounded-[48px]";
 
-/** H2 sizes: 64px (Medium, -4%) on light sheets; dark sheets use Bold, -3% */
-export const h2Light = "font-display text-[clamp(32px,4.45vw,64px)] leading-[1.05] font-medium tracking-[-0.04em] text-ink-2";
-export const h2Dark = "font-display text-[clamp(32px,4.45vw,64px)] leading-[1.05] font-bold tracking-[-0.03em] text-white";
+/** H2: Medium -4% on light sheets, Bold -3% on dark ones; 390 / 834 / 1440 sizes from the Figma frames */
+export const h2Light = "font-display text-[28px] leading-[1.05] font-medium tracking-[-0.04em] text-ink-2 md:text-[48px] lg:text-[64px]";
+export const h2Dark = "font-display text-[30px] leading-[1.05] font-bold tracking-[-0.03em] text-white md:text-[48px] lg:text-[64px]";
 
 type HeadProps = {
   tag: string;
   tone: "light" | "dark";
   title: ReactNode;
   titleClassName?: string;
+  /** Lead of the 834 / 1440 frames */
   lead: string;
-  /** Right column width (Figma: 380px, some leads are narrower) */
+  /** Shorter mobile lead (Figma 390); null hides it there */
+  leadMobile?: ReactNode | null;
+  /** Right column width at 1440 (Figma: 380px, some leads are narrower) */
   leadWidth?: number;
+  /** Lead width at 834 */
+  leadWidthTablet?: number;
+  hideTagMobile?: boolean;
   className?: string;
 };
 
 /**
- * Section header: tag + H2 on the left, lime quote mark + lead on the right
- * (desktop: lead column ends at the content edge, quote 2px above the H2 top, lead 46px below the quote).
+ * Section header. 1440: tag + H2 left, lime quote mark + lead in the right column.
+ * 834: quote + lead stacked under the H2. 390: no quote mark, shorter lead.
  */
-export function SectionHead({ tag, tone, title, titleClassName, lead, leadWidth = 380, className = "" }: HeadProps) {
+export function SectionHead({ tag, tone, title, titleClassName, lead, leadMobile, leadWidth = 380, leadWidthTablet = 460, hideTagMobile, className = "" }: HeadProps) {
   const dark = tone === "dark";
+  const leadCls = `font-body text-[15.5px] leading-[1.6] ${dark ? "text-white/62" : "text-ink-2/62"}`;
   return (
-    <div className={`flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between ${className}`}>
+    <Reveal className={`flex flex-col lg:flex-row lg:items-start lg:justify-between ${className}`}>
       <div className="min-w-0">
-        <SectionTag tone={dark ? "dark" : "light"}>{tag}</SectionTag>
-        <h2 className={`mt-[19px] -ml-[0.06em] ${dark ? h2Dark : h2Light} ${titleClassName ?? ""}`}>{title}</h2>
+        <SectionTag tone={dark ? "dark" : "light"} className={hideTagMobile ? "max-md:hidden" : ""}>
+          {tag}
+        </SectionTag>
+        <h2 className={`-ml-[0.06em] ${hideTagMobile ? "md:mt-[19px]" : "mt-[18px] md:mt-[19px]"} ${dark ? h2Dark : h2Light} ${titleClassName ?? ""}`}>{title}</h2>
       </div>
-      <div className="shrink-0 lg:pt-[52px]" style={{ width: "100%", maxWidth: leadWidth }}>
-        <p aria-hidden="true" className={`h-[46px] font-display text-[40px] leading-none font-bold ${dark ? "text-[#aeee05]" : "text-[#8cbf05]"}`}>
+      {leadMobile !== undefined && leadMobile !== null && <p className={`mt-5 md:hidden ${leadCls} !text-[16px] !leading-[1.55]`}>{leadMobile}</p>}
+      <div className={`shrink-0 md:mt-6 lg:mt-0 lg:pt-[52px] lg:!max-w-[var(--lw)] ${leadMobile !== undefined ? "max-md:hidden" : "max-md:mt-5"}`} style={{ width: "100%", maxWidth: leadWidthTablet, "--lw": `${leadWidth}px` } as CSSProperties}>
+        <p aria-hidden="true" className={`h-[46px] font-display text-[40px] leading-none font-bold max-md:hidden ${dark ? "text-[#aeee05]" : "text-[#8cbf05]"}`}>
           “
         </p>
-        <p className={`font-body text-[15.5px] leading-[1.6] ${dark ? "text-white/62" : "text-ink-2/62"}`}>{lead}</p>
+        <p className={leadCls}>{lead}</p>
       </div>
-    </div>
+    </Reveal>
   );
 }
 
@@ -70,7 +83,7 @@ type PillProps = {
 /** Figma «btn …»: 58px pill, label 15px Unbounded Medium, 44px round arrow badge (pl 29, pr 8). */
 export function Pill({ children, href, variant = "lime", className = "", onClick, type = "button", disabled, external }: PillProps) {
   const lime = variant === "lime";
-  const cls = `group/pill inline-flex h-[58px] items-center justify-between gap-[18px] rounded-full pr-2 pl-[29px] font-display text-[15px] leading-none font-medium whitespace-nowrap transition-[translate,box-shadow] duration-300 ease-(--ease-smooth) hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(174,238,5,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8cc700] disabled:opacity-60 ${
+  const cls = `group/pill inline-flex h-[58px] items-center justify-between gap-6 rounded-full pr-2 pl-[29px] font-display text-[15px] leading-none font-medium whitespace-nowrap transition-[translate,box-shadow] duration-300 ease-(--ease-smooth) hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(174,238,5,0.55)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8cc700] disabled:opacity-60 ${
     lime ? "bg-lime text-ink-2" : "bg-ink-2 text-white"
   } ${className}`;
   const inner = (
