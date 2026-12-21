@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry("/", "monthly", 1),
     entry("/en", "monthly", 0.9),
+    entry("/ai-asystent", "monthly", 0.8),
     entry("/privacy", "yearly", 0.2),
     entry("/en/privacy-policy", "yearly", 0.2),
   ];

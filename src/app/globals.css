@@ -514,3 +514,49 @@ img.no-native-image {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* AI-assistant page: loss-calculator sliders (Figma: 6px track, 22px lime thumb with 3px ink ring) */
+.ai-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+.ai-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0a0a0a 0 var(--fill, 50%), rgba(10, 10, 10, 0.08) var(--fill, 50%) 100%);
+}
+.ai-range::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #0a0a0a 0 var(--fill, 50%), rgba(10, 10, 10, 0.08) var(--fill, 50%) 100%);
+}
+.ai-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: #aeee05;
+  border: 3px solid #0a0a0a;
+  transition: transform 0.2s;
+}
+.ai-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #aeee05;
+  border: 3px solid #0a0a0a;
+}
+.ai-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.ai-range:focus-visible {
+  outline: 2px solid #8cc700;
+  outline-offset: 4px;
+  border-radius: 11px;
+}
