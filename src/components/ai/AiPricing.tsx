@@ -94,8 +94,8 @@ export function AiPricing() {
 
         <div className="relative mt-6 flex items-center justify-between gap-6 rounded-[28px] border border-white/10 bg-white/5 py-[21px] pr-9 pl-9 max-lg:flex-col max-lg:items-start max-sm:px-6">
           <div>
-            <p className="font-display text-[17px] font-semibold text-white">Підключення — від 3 000 грн разово</p>
-            <p className="mt-2 font-body text-[15px] text-white/60">Налаштуємо базу знань, дизайн чату й Telegram, встановимо на сайт.</p>
+            <p className="font-display text-[17px] font-semibold text-white">Підключення безкоштовно — при оплаті за 3 місяці</p>
+            <p className="mt-2 font-body text-[15px] text-white/60">Помісячно — підключення 990 грн. Налаштуємо базу знань, дизайн чату й Telegram, встановимо на сайт.</p>
           </div>
           <Pill href="#contact" className="shrink-0 max-sm:w-full">
             Безкоштовне демо
