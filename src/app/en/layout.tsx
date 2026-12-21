@@ -5,6 +5,7 @@ import { SmoothScroll } from "@/components/ui/SmoothScroll";
 import { Preloader } from "@/components/ui/Preloader";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Clarity } from "@/components/ui/Clarity";
+import { AgentWidget } from "@/components/ui/AgentWidget";
 import { ogImageEn, siteJsonLdEn, siteName, siteUrl } from "@/lib/seo";
 
 /**
@@ -38,6 +39,7 @@ export default function EnglishRootLayout({ children }: Readonly<{ children: Rea
         {children}
         <JsonLd data={siteJsonLdEn} />
         <Clarity />
+        <AgentWidget lang="en" />
       </body>
     </html>
   );

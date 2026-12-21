@@ -1,0 +1,209 @@
+/*!
+ * MIROFORM AI-agent chat widget.
+ * Works on any site: <script src="https://www.miro-form.com/agent/widget.js" data-site="miroform" defer></script>
+ * Optional attributes: data-lang="uk|en" (default: <html lang>), data-title, data-accent="#AEEE05",
+ * data-greeting, data-position="right|left".
+ * Shows nothing until /api/agent says the agent is enabled for this site.
+ */
+(function () {
+  "use strict";
+  if (window.__mfAgent) return;
+  window.__mfAgent = true;
+
+  var script = document.currentScript || document.querySelector("script[data-site][src*='agent/widget']");
+  if (!script) return;
+  var ds = script.dataset;
+  var site = ds.site || "miroform";
+  var base = new URL(script.src, location.href).origin;
+  var api = base + "/api/agent?site=" + encodeURIComponent(site);
+  var lang = (ds.lang || document.documentElement.lang || "uk").slice(0, 2) === "en" ? "en" : "uk";
+  var accent = ds.accent || "#AEEE05";
+  var side = ds.position === "left" ? "left" : "right";
+
+  var T = {
+    uk: {
+      title: ds.title || "AI-\u0430\u0441\u0438\u0441\u0442\u0435\u043d\u0442",
+      status: "\u043e\u043d\u043b\u0430\u0439\u043d 24/7",
+      greeting: ds.greeting || "\u041f\u0440\u0438\u0432\u0456\u0442! \u042f AI-\u0430\u0441\u0438\u0441\u0442\u0435\u043d\u0442. \u041f\u0456\u0434\u043a\u0430\u0436\u0443 \u043f\u0440\u043e \u043f\u043e\u0441\u043b\u0443\u0433\u0438, \u0442\u0435\u0440\u043c\u0456\u043d\u0438 \u0442\u0430 \u0432\u0430\u0440\u0442\u0456\u0441\u0442\u044c \u2014 \u0430\u0431\u043e \u043f\u0435\u0440\u0435\u0434\u0430\u043c \u0432\u0430\u0448 \u0437\u0430\u043f\u0438\u0442 \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440\u0443.",
+      placeholder: "\u041d\u0430\u043f\u0438\u0448\u0456\u0442\u044c \u043f\u0438\u0442\u0430\u043d\u043d\u044f\u2026",
+      chips: ["\u0421\u043a\u0456\u043b\u044c\u043a\u0438 \u043a\u043e\u0448\u0442\u0443\u0454 \u0441\u0430\u0439\u0442?", "\u042f\u043a\u0456 \u0442\u0435\u0440\u043c\u0456\u043d\u0438?", "\u0425\u043e\u0447\u0443 \u043e\u0431\u0433\u043e\u0432\u043e\u0440\u0438\u0442\u0438 \u043f\u0440\u043e\u0454\u043a\u0442"],
+      open: "\u0412\u0456\u0434\u043a\u0440\u0438\u0442\u0438 \u0447\u0430\u0442",
+      close: "\u0417\u0430\u043a\u0440\u0438\u0442\u0438 \u0447\u0430\u0442",
+      send: "\u041d\u0430\u0434\u0456\u0441\u043b\u0430\u0442\u0438",
+      error: "\u041d\u0435 \u0432\u0434\u0430\u043b\u043e\u0441\u044f \u043e\u0442\u0440\u0438\u043c\u0430\u0442\u0438 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u0434\u044c. \u0421\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0449\u0435 \u0440\u0430\u0437 \u0430\u0431\u043e \u0441\u043a\u043e\u0440\u0438\u0441\u0442\u0430\u0439\u0442\u0435\u0441\u044f \u0444\u043e\u0440\u043c\u043e\u044e \u043d\u0430 \u0441\u0430\u0439\u0442\u0456.",
+      busy: "\u0417\u0430\u0431\u0430\u0433\u0430\u0442\u043e \u043f\u043e\u0432\u0456\u0434\u043e\u043c\u043b\u0435\u043d\u044c. \u0421\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0442\u0440\u043e\u0445\u0438 \u043f\u0456\u0437\u043d\u0456\u0448\u0435.",
+      note: "AI \u043c\u043e\u0436\u0435 \u043f\u043e\u043c\u0438\u043b\u044f\u0442\u0438\u0441\u044f. \u0414\u0435\u0442\u0430\u043b\u0456 \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440.",
+      reset: "\u041d\u043e\u0432\u0430 \u0440\u043e\u0437\u043c\u043e\u0432\u0430",
+    },
+    en: {
+      title: ds.title || "AI assistant",
+      status: "online 24/7",
+      greeting: ds.greeting || "Hi! I'm an AI assistant. Ask me about services, timelines and pricing \u2014 or I'll pass your request to a manager.",
+      placeholder: "Type your question\u2026",
+      chips: ["How much is a website?", "How long does it take?", "I want to discuss a project"],
+      open: "Open chat",
+      close: "Close chat",
+      send: "Send",
+      error: "Couldn't get an answer. Please try again or use the contact form.",
+      busy: "Too many messages. Please try again a bit later.",
+      note: "AI can make mistakes. A manager will confirm the details.",
+      reset: "New chat",
+    },
+  }[lang];
+
+  var KEY = "mf-agent:" + site + ":" + lang;
+  var history = [];
+  try { history = JSON.parse(sessionStorage.getItem(KEY) || "[]"); } catch (e) { history = []; }
+  var save = function () { try { sessionStorage.setItem(KEY, JSON.stringify(history.slice(-20))); } catch (e) {} };
+
+  fetch(api, { method: "GET", mode: "cors", credentials: "omit" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) { if (d && d.enabled) mount(); })
+    .catch(function () {});
+
+  function esc(s) {
+    return s.replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; });
+  }
+  function render(s) {
+    var h = esc(s.trim());
+    h = h.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+    h = h.replace(/\*\*/g, ""); // an unclosed ** while the answer is still streaming
+    h = h.replace(/(^|\n)[-\u2022] (.+)/g, "$1\u2022 $2");
+    return h.replace(/\n/g, "<br>");
+  }
+
+  function mount() {
+    var host = document.createElement("div");
+    host.setAttribute("data-mf-agent", "");
+    host.style.cssText = "position:fixed;z-index:2147483000;bottom:0;" + side + ":0;";
+    document.body.appendChild(host);
+    var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+
+    root.innerHTML =
+      "<style>" +
+      ":host{all:initial}" +
+      "*{box-sizing:border-box;font-family:'Unbounded','Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}" +
+      ".btn{position:fixed;bottom:24px;" + side + ":24px;width:64px;height:64px;border-radius:50%;border:0;cursor:pointer;background:" + accent + ";color:#000;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 40px rgba(0,0,0,.45);transition:transform .2s}" +
+      ".btn:hover{transform:translateY(-3px)}" +
+      ".btn svg{width:28px;height:28px}" +
+      ".dot{position:absolute;top:6px;right:6px;width:14px;height:14px;border-radius:50%;background:#000;border:3px solid " + accent + "}" +
+      ".panel{position:fixed;bottom:24px;" + side + ":24px;width:340px;height:min(480px,calc(100vh - 48px));background:#0d0d0d;color:#fff;border:1px solid rgba(255,255,255,.14);border-radius:28px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.6)}" +
+      ".panel.on{display:flex;animation:in .22s ease-out}.panel.on~.btn{display:none}" +
+      "@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}" +
+      ".hd{display:flex;align-items:center;gap:12px;padding:18px 18px 16px;border-bottom:1px solid rgba(255,255,255,.1)}" +
+      ".av{width:40px;height:40px;border-radius:50%;background:" + accent + ";color:#000;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center;flex:none}" +
+      ".tt{font-weight:700;font-size:15px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" + ".hd>div:nth-child(2){min-width:0}" +
+      ".st{font-size:12px;color:" + accent + ";margin-top:3px;font-family:Inter,system-ui,sans-serif}" +
+      ".x{flex:none;background:rgba(255,255,255,.08);border:0;color:#fff;width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;line-height:1}" +
+      ".rs{margin-left:auto;background:rgba(255,255,255,.08);border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;opacity:.8}" +
+      ".log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}" +
+      ".m{max-width:85%;padding:12px 16px;border-radius:20px;font:400 14.5px/1.45 Inter,system-ui,sans-serif;word-wrap:break-word}" +
+      ".m.a{background:#1f1f1f;align-self:flex-start;border-bottom-left-radius:6px}" +
+      ".m.u{background:" + accent + ";color:#000;align-self:flex-end;border-bottom-right-radius:6px}" +
+      ".m b{font-weight:700}" +
+      ".ty{display:inline-flex;gap:4px}.ty i{width:6px;height:6px;border-radius:50%;background:#777;animation:b 1s infinite}.ty i:nth-child(2){animation-delay:.15s}.ty i:nth-child(3){animation-delay:.3s}" +
+      "@keyframes b{0%,80%,100%{opacity:.3}40%{opacity:1}}" +
+      ".chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}" +
+      ".chip{background:transparent;border:1.5px solid rgba(255,255,255,.25);color:#fff;border-radius:99px;padding:8px 14px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer}" +
+      ".chip:hover{border-color:" + accent + ";color:" + accent + "}" +
+      ".f{display:flex;gap:8px;padding:12px 14px 8px;border-top:1px solid rgba(255,255,255,.1)}" +
+      ".in{flex:1;min-width:0;background:#1f1f1f;border:1px solid transparent;border-radius:99px;color:#fff;padding:12px 18px;font:400 16px Inter,system-ui,sans-serif;outline:none}" +
+      ".in:focus{border-color:rgba(255,255,255,.3)}" +
+      ".sb{width:46px;height:46px;border-radius:50%;border:0;background:" + accent + ";color:#000;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}" +
+      ".sb:disabled{opacity:.4;cursor:default}" +
+      ".nt{font:400 11px Inter,system-ui,sans-serif;color:rgba(255,255,255,.4);text-align:center;padding:0 14px 12px}" +
+      "@media (max-width:520px){.panel{left:0;right:0;bottom:0;width:100%;height:100%;max-height:100dvh;border-radius:0;border:0}.btn{bottom:16px;" + side + ":16px;width:58px;height:58px}.panel.on~.btn{display:none}}" +
+      "</style>" +
+      "<div class='panel' role='dialog' aria-label='" + esc(T.title) + "'>" +
+      "<div class='hd'><div class='av'>AI</div><div><div class='tt'>" + esc(T.title) + "</div><div class='st'>\u25cf " + esc(T.status) + "</div></div>" +
+      "<button class='rs' type='button' title='" + esc(T.reset) + "' aria-label='" + esc(T.reset) + "'><svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8' stroke='#fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg></button>" +
+      "<button class='x' type='button' aria-label='" + esc(T.close) + "'>\u00d7</button></div>" +
+      "<div class='log' aria-live='polite'></div>" +
+      "<div class='chips'></div>" +
+      "<form class='f'><input class='in' maxlength='1500' autocomplete='off' placeholder='" + esc(T.placeholder) + "'>" +
+      "<button class='sb' type='submit' aria-label='" + esc(T.send) + "'><svg width='18' height='18' viewBox='0 0 18 18' fill='none'><path d='M9 15V3M4 8l5-5 5 5' stroke='#000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg></button></form>" +
+      "<div class='nt'>" + esc(T.note) + "</div>" +
+      "</div>" +
+      "<button class='btn' type='button' aria-label='" + esc(T.open) + "'><svg viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z' fill='#000'/><circle cx='9' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='12' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='15' cy='9.5' r='1.3' fill='" + accent + "'/></svg><span class='dot'></span></button>";
+
+    var $ = function (s) { return root.querySelector(s); };
+    var panel = $(".panel"), btn = $(".btn"), log = $(".log"), chips = $(".chips"), form = $(".f"), input = $(".in"), sendBtn = $(".sb");
+    var busy = false;
+
+    function bubble(role, html) {
+      var d = document.createElement("div");
+      d.className = "m " + (role === "user" ? "u" : "a");
+      d.innerHTML = html;
+      log.appendChild(d);
+      log.scrollTop = log.scrollHeight;
+      return d;
+    }
+    function draw() {
+      log.innerHTML = "";
+      bubble("assistant", render(T.greeting));
+      history.forEach(function (m) { bubble(m.role, render(m.content)); });
+      chips.innerHTML = "";
+      chips.style.display = history.length ? "none" : "flex";
+      T.chips.forEach(function (c) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = c;
+        b.onclick = function () { ask(c); };
+        chips.appendChild(b);
+      });
+    }
+    function toggle(on) {
+      panel.classList.toggle("on", on);
+      btn.querySelector(".dot").style.display = "none";
+      if (on) { draw(); setTimeout(function () { if (window.innerWidth > 520) input.focus(); }, 50); }
+    }
+
+    btn.onclick = function () { toggle(!panel.classList.contains("on")); };
+    $(".x").onclick = function () { toggle(false); };
+    $(".rs").onclick = function () { if (busy) return; history = []; save(); draw(); };
+    form.onsubmit = function (e) { e.preventDefault(); ask(input.value); };
+
+    function ask(q) {
+      q = (q || "").trim();
+      if (!q || busy) return;
+      busy = true; sendBtn.disabled = true; input.value = "";
+      chips.style.display = "none";
+      history.push({ role: "user", content: q.slice(0, 1500) });
+      bubble("user", render(q));
+      var out = bubble("assistant", "<span class='ty'><i></i><i></i><i></i></span>");
+      var answer = "";
+
+      fetch(api, {
+        method: "POST",
+        mode: "cors",
+        credentials: "omit",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lang: lang, messages: history }),
+      })
+        .then(function (res) {
+          if (!res.ok || !res.body) throw new Error(res.status === 429 ? "busy" : "fail");
+          var reader = res.body.getReader();
+          var dec = new TextDecoder();
+          function pump() {
+            return reader.read().then(function (r) {
+              if (r.done) return;
+              answer += dec.decode(r.value, { stream: true });
+              if (answer.trim()) { out.innerHTML = render(answer); log.scrollTop = log.scrollHeight; }
+              return pump();
+            });
+          }
+          return pump();
+        })
+        .then(function () {
+          if (!answer.trim()) throw new Error("fail");
+          history.push({ role: "assistant", content: answer.trim() });
+          save();
+        })
+        .catch(function (e) {
+          out.innerHTML = render(e && e.message === "busy" ? T.busy : T.error);
+          history.pop(); // the unanswered question is not kept, so the next request stays valid
+          save();
+        })
+        .then(function () { busy = false; sendBtn.disabled = false; });
+    }
+  }
+})();

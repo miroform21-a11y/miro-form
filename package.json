@@ -16,6 +16,7 @@
     "cms:test:rls": "node scripts/cms/test-rls.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@supabase/supabase-js": "^2.117.3",
     "lenis": "^1.3.26",
     "next": "^16.4.3",
