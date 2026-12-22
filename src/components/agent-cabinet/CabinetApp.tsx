@@ -351,7 +351,7 @@ function Plan({ client, month, planName, trialChats, payments, managerUrl }: Pro
         </Card>
       )}
       <Card title="Продовжити або змінити тариф">
-        <p className="text-[14px] leading-[1.5] text-[#3A3A38]">Напишіть нам — надішлемо рахунок і продовжимо період.</p>
+        <p className="text-[14px] leading-[1.5] text-[#3A3A38]">Напишіть нам — надішлемо рахунок і продовжимо період. Оплата за рік — два місяці у подарунок.</p>
         <a href={managerUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex min-h-11 items-center rounded-[12px] bg-lime px-4 text-[14px] font-semibold text-[#111]">
           Написати в Telegram
         </a>
