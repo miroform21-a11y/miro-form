@@ -15,6 +15,7 @@ import { footerContent } from "./site/footer";
 import { formsContent, thankYouContent } from "./site/forms";
 import { privacyContent } from "./site/privacy";
 import { seoContent } from "./site/seo";
+import { aiContent } from "./site/ai";
 import { briefPageContent } from "./brief/page";
 import { briefUiContent } from "./brief/ui";
 import { briefSchemas } from "@/data/briefEn";
@@ -40,6 +41,7 @@ const siteFor = (l: Locale): SiteContent => ({
   thankYou: thankYouContent[l],
   privacy: privacyContent[l],
   seo: seoContent[l],
+  ai: aiContent[l],
 });
 
 export const siteContent: Record<Locale, SiteContent> = { uk: siteFor("uk"), en: siteFor("en") };

@@ -18,7 +18,8 @@ export type PreviewView =
   | "thank-you"
   | "privacy"
   | "seo"
-  | "brief";
+  | "brief"
+  | "ai";
 
 export type SectionDef = {
   /** URL segment: /admin/{locale}/{area}/{id} */

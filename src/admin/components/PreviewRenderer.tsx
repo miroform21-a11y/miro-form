@@ -17,6 +17,9 @@ import { ThankYou } from "@/components/pages/ThankYou";
 import { PrivacyPolicy } from "@/components/pages/PrivacyPolicy";
 import { BriefPage } from "@/components/pages/BriefPage";
 import { openLeadForm, openQuestionForm } from "@/components/ui/LeadCard";
+import { AiPricing } from "@/components/ai/AiPricing";
+import { AiFaq } from "@/components/ai/AiFaq";
+import { AiProblem } from "@/components/ai/AiProblem";
 import { PREVIEW_READY, PREVIEW_RENDER, type PreviewRender } from "../preview-protocol";
 
 /**
@@ -180,6 +183,14 @@ function View({ msg }: { msg: PreviewRender }) {
     case "brief": {
       return <BriefPage key={`${options.step ?? 0}`} locale={locale} content={brief.page} uiContent={brief.ui} schema={brief.schema} initialStep={options.step ?? 0} />;
     }
+    case "ai":
+      return (
+        <main className="bg-white text-ink-2">
+          <AiPricing locale={locale} content={site.ai} />
+          <AiFaq locale={locale} content={site.ai} />
+          <AiProblem locale={locale} content={site.ai} />
+        </main>
+      );
     case "seo":
       return null;
   }

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Plan } from "@/data/pricing";
-import type { Locale } from "@/i18n/locale";
+import { routes, type Locale } from "@/i18n/locale";
 import { siteContent } from "@/content";
 import type { PricingContent } from "@/content/types";
 
@@ -224,11 +224,11 @@ function CompactPlanCard({ plan, locale, t, hidePrice }: { plan: Plan; locale: L
 }
 
 
-/** Ukrainian site: the «AI & Custom» card leads to the AI-assistant page; English keeps the lead popup. */
+/** The «AI & Custom» card leads to the AI-assistant page of the same language. */
 function CustomCardShell({ t, locale, className, children }: { t: PricingContent; locale: Locale; className: string; children: ReactNode }) {
-  if (locale === "uk")
+  if (locale === "uk" || locale === "en")
     return (
-      <Link href="/ai-asystent" aria-label={`${t.customPlan.title} — Перейти`} className={`group/pill pop-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${className}`}>
+      <Link href={routes[locale].ai} aria-label={`${t.customPlan.title} — ${locale === "en" ? "Learn more" : "Перейти"}`} className={`group/pill pop-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${className}`}>
         {children}
       </Link>
     );
@@ -273,7 +273,7 @@ function CompactCustomCard({ t, locale }: { t: PricingContent; locale: Locale })
           </div>
         </div>
         <PillButton as="span" circleWidth={56} className="h-[60px] w-full pr-[7px] pl-[33px]">
-          {locale === "uk" ? "Перейти" : t.discuss}
+          {locale === "en" ? "Learn more" : "Перейти"}
         </PillButton>
       </div>
 
@@ -385,7 +385,7 @@ function DesktopCustomCard({ t, locale }: { t: PricingContent; locale: Locale })
           </div>
         </div>
         <PillButton as="span" circleWidth={56} className="h-[60px] w-[277px] pr-[7px] pl-[33px]">
-          {locale === "uk" ? "Перейти" : t.discuss}
+          {locale === "en" ? "Learn more" : "Перейти"}
         </PillButton>
       </div>
 

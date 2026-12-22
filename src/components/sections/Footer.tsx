@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { PillButton } from "@/components/ui/PillButton";
 import { FooterWordmark } from "@/components/ui/FooterWordmark";
-import type { Locale } from "@/i18n/locale";
+import { routes, type Locale } from "@/i18n/locale";
 import { siteContent } from "@/content";
 import type { FooterContent } from "@/content/types";
 
@@ -112,7 +112,7 @@ export function Footer({ locale = "uk", content = siteContent[locale].footer }: 
             <ul className="mt-4 flex flex-col gap-[13px] leading-body">
               {t.services.map((s) => (
                 <li key={s}>
-                  <a href={s === "AI-асистенти" ? "/ai-asystent" : t.servicesHref} className={linkClass}>
+                  <a href={s === "AI-асистенти" ? routes.uk.ai : s === "AI assistants" ? routes.en.ai : t.servicesHref} className={linkClass}>
                     {s}
                   </a>
                 </li>

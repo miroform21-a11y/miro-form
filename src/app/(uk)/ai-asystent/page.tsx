@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { AiHero } from "@/components/ai/AiHero";
-import { AiProblem } from "@/components/ai/AiProblem";
-import { AiFeatures } from "@/components/ai/AiFeatures";
-import { AiBrand } from "@/components/ai/AiBrand";
-import { AiChanges } from "@/components/ai/AiChanges";
-import { AiLaunch } from "@/components/ai/AiLaunch";
-import { AiLeadFlow } from "@/components/ai/AiLeadFlow";
-import { AiPricing } from "@/components/ai/AiPricing";
-import { AiFaq } from "@/components/ai/AiFaq";
-import { AiContact } from "@/components/ai/AiContact";
-import { AiFooter } from "@/components/ai/AiFooter";
+import { getSiteContent } from "@/server/cms/published";
+import { AiPage } from "@/components/ai/AiPage";
 
 export const revalidate = 600;
 
@@ -22,24 +13,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Product page of the MIROFORM AI-assistant (Figma «MIROFORM · AI-асистент — сторінка (v3)»). */
-export default function AiAssistantPage() {
-  return (
-    <div className="overflow-x-clip bg-white text-ink-2">
-      {/* this page has its own inline live chat: hide the site-wide floating agent widget here */}
-      <style>{`[data-mf-agent]{display:none!important}`}</style>
-      <main>
-        <AiHero />
-        <AiProblem />
-        <AiFeatures />
-        <AiBrand />
-        <AiChanges />
-        <AiLaunch />
-        <AiLeadFlow />
-        <AiPricing />
-        <AiFaq />
-        <AiContact />
-      </main>
-      <AiFooter />
-    </div>
-  );
+export default async function AiAssistantPage() {
+  const c = await getSiteContent("uk");
+  return <AiPage locale="uk" content={c.ai} />;
 }

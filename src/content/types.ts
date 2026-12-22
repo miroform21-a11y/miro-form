@@ -282,6 +282,24 @@ export type PageSeo = { title: string; description: string };
 /** One entry per public page of the language (brief and thank-you pages are noindex) */
 export type SeoContent = { home: PageSeo; privacy: PageSeo; brief: PageSeo; thankYou: PageSeo };
 
+/* ---------- AI-assistant page (/ai-asystent, /en/ai-assistant) ---------- */
+
+export type AiPlan = { name: string; chips: string[]; desc: string; price: string; items: string[]; featured: boolean };
+
+export type AiContent = {
+  /** After the price: "грн / міс", "/ month" */
+  currency: string;
+  /** The calculator's "the assistant costs …" line */
+  priceFrom: string;
+  plans: AiPlan[];
+  /** " — " splits it into two lines on phones */
+  setupTitle: string;
+  setupText: string;
+  faq: { q: string; a: string }[];
+  /** Extra facts for the site chat (not shown on the page) */
+  agentNotes: string;
+};
+
 export type SiteContent = {
   header: HeaderContent;
   hero: HeroContent;
@@ -299,6 +317,7 @@ export type SiteContent = {
   thankYou: ThankYouContent;
   privacy: PrivacyContent;
   seo: SeoContent;
+  ai: AiContent;
 };
 
 /* ---------- Brief (/brief, /en/brief) ---------- */

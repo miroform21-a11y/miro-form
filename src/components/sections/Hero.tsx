@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Header } from "./Header";
 import { PillButton } from "@/components/ui/PillButton";
 import { HeroParallax } from "./HeroParallax";
-import type { Locale } from "@/i18n/locale";
+import { routes, type Locale } from "@/i18n/locale";
 import { siteContent } from "@/content";
 import type { HeaderContent, HeroContent } from "@/content/types";
 
@@ -154,16 +154,16 @@ export function Hero({
             <PillButton href={t.cta.href} className="mt-[22px] h-[55px] pr-1.5 pl-7 lg:mt-[38px] lg:h-[60px]">
               {t.cta.label}
             </PillButton>
-            {locale === "uk" && (
+            {(
               <Link
-                href="/ai-asystent"
+                href={routes[locale].ai}
                 className="group mt-3 inline-flex h-10 items-center gap-2 rounded-full border border-white/20 bg-white/8 pr-1 pl-4 font-display text-[12px] font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.18)] backdrop-blur-md transition-colors hover:border-lime/60 hover:bg-white/12 lg:mt-3.5"
               >
                 <span aria-hidden="true" className="relative grid size-[7px] place-items-center">
                   <span className="absolute inset-0 animate-ping rounded-full bg-lime/60" />
                   <span className="relative size-[7px] rounded-full bg-lime" />
                 </span>
-                AI-асистент
+                {locale === "en" ? "AI assistant" : "AI-асистент"}
                 <span aria-hidden="true" className="grid size-8 place-items-center rounded-full bg-white/12 transition-colors group-hover:bg-lime">
                   <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
                     <path d="M3.5 8.5l5-5M4.5 3.5h4v4" className="stroke-white transition-colors group-hover:stroke-[#0a0a0a]" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />

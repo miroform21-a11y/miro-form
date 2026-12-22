@@ -3,7 +3,7 @@ import { getPublishedOrBuiltIn } from "@/server/cms/published";
 import type { AgentSite } from "./sites";
 
 /** Sections of the published site the agent may answer from (forms, SEO, privacy texts are left out). */
-const SECTIONS = ["hero", "services", "works", "about", "facts", "process", "pricing", "reviews", "faq", "contact", "footer"] as const;
+const SECTIONS = ["hero", "services", "works", "about", "facts", "process", "pricing", "reviews", "faq", "contact", "footer", "ai"] as const;
 
 /** Keys that only carry media, layout or styling — no facts for the agent, only tokens. */
 const SKIP_KEY = /(image|img|src|photo|video|poster|icon|logo|alt|width|height|color|class|style|anim|href|url|slug|id)$/i;

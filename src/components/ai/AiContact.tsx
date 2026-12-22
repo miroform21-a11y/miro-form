@@ -13,20 +13,72 @@ import { contactError } from "@/lib/contact";
 import { submitLead } from "@/lib/submitLead";
 import { PLAN_EVENT, Pill, darkOuter } from "./parts";
 import { Parallax } from "./motion";
+import type { Locale } from "@/i18n/locale";
+import type { AiContent } from "@/content/types";
+import { aiContent } from "@/content/site/ai";
 
-const tariffs = ["Старт", "Бізнес", "Про", "Ще не знаю"];
+const T = {
+  uk: {
+    notSure: "Ще не знаю",
+    nameErr: "Вкажіть, як до вас звертатися",
+    tag: "Контакти",
+    title: ["Хочете", "асистента", "на свій сайт?"],
+    leadM: ["Покажемо демо на вашому сайті.", "Відповімо за 15 хвилин."],
+    lead: "Покажемо безкоштовне демо на вашому сайті. Відповімо протягом 15 хвилин.",
+    form: "Безкоштовне демо",
+    formLead: "Покажемо, як асистент відповідатиме вашим клієнтам.",
+    name: "ІМ'Я",
+    namePh: "Як до вас звертатися",
+    contact: "ТЕЛЕФОН АБО TELEGRAM",
+    contactPh: "+380",
+    site: "ВАШ САЙТ",
+    tariff: "ТАРИФ",
+    sending: "Надсилаємо…",
+    submit: "Отримати демо",
+    failed: "Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.",
+    consent: "Натискаючи кнопку, ви погоджуєтеся з",
+    privacy: "політикою конфіденційності",
+    privacyHref: "/privacy",
+  },
+  en: {
+    notSure: "Not sure yet",
+    nameErr: "Tell us what to call you",
+    tag: "Contact",
+    title: ["Want an", "assistant", "on your site?"],
+    leadM: ["We'll show a demo on your site.", "We reply within 15 minutes."],
+    lead: "We'll show a free demo on your own website. We reply within 15 minutes.",
+    form: "Free demo",
+    formLead: "See how the assistant will answer your customers.",
+    name: "NAME",
+    namePh: "What should we call you",
+    contact: "PHONE OR TELEGRAM",
+    contactPh: "+1",
+    site: "YOUR WEBSITE",
+    tariff: "PLAN",
+    sending: "Sending…",
+    submit: "Get a demo",
+    failed: "Couldn't send. Please try again or message us on Telegram.",
+    consent: "By clicking the button, you agree to our",
+    privacy: "privacy policy",
+    privacyHref: "/en/privacy-policy",
+  },
+} as const;
 
 const label = "block font-display text-[11px] font-medium tracking-[0.06em] text-white/50";
 const input =
   "mt-2.5 h-[60px] w-full rounded-[16px] border bg-white/4 px-5 font-body text-[16px] text-white outline-none transition-colors placeholder:text-white/35 focus:border-lime/70";
 
 /** «DARK 3 · Контакти» (Figma 439:1171): free demo request → /api/lead (Telegram), then the thank-you page. */
-export function AiContact() {
+export function AiContact({ locale = "uk", content }: { locale?: Locale; content?: AiContent }) {
+  const t = T[locale];
+  const plans = (content ?? aiContent[locale]).plans;
+  const tariffs = [...plans.map((p) => p.name), t.notSure];
+  const featured = plans.find((p) => p.featured)?.name ?? tariffs[0];
   const router = useRouter();
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
   const [site, setSite] = useState("");
-  const [tariff, setTariff] = useState("Бізнес");
+  const [tariff, setTariff] = useState<string>(featured);
   const [errors, setErrors] = useState<{ name?: string; contact?: string }>({});
   const [status, setStatus] = useState<"idle" | "sending" | "error">("idle");
   const sending = useRef(false);
@@ -38,15 +90,15 @@ export function AiContact() {
     };
     window.addEventListener(PLAN_EVENT, onPlan);
     return () => window.removeEventListener(PLAN_EVENT, onPlan);
-  }, []);
+  }, [tariffs]);
 
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (sending.current) return;
     const trap = readHoneypot(e.currentTarget);
     const found: typeof errors = {};
-    if (name.trim().length < 2) found.name = "Вкажіть, як до вас звертатися";
-    const ce = contactError(contact, "uk");
+    if (name.trim().length < 2) found.name = t.nameErr;
+    const ce = contactError(contact, locale);
     if (ce) found.contact = ce;
     setErrors(found);
     if (Object.keys(found).length) return;
@@ -54,9 +106,9 @@ export function AiContact() {
     sending.current = true;
     setStatus("sending");
     try {
-      const message = ["AI-асистент: безкоштовне демо", `Тариф: ${tariff}`, site.trim() && `Сайт: ${site.trim()}`].filter(Boolean).join("\n");
-      await submitLead({ kind: "lead", name: name.trim(), contact: contact.trim(), message }, trap, "uk");
-      router.push(routes.uk.thankYou);
+      const message = [locale === "en" ? "AI-асистент (EN): безкоштовне демо" : "AI-асистент: безкоштовне демо", `Тариф: ${tariff}`, site.trim() && `Сайт: ${site.trim()}`].filter(Boolean).join("\n");
+      await submitLead({ kind: "lead", name: name.trim(), contact: contact.trim(), message }, trap, locale);
+      router.push(routes[locale].thankYou);
     } catch {
       sending.current = false;
       setStatus("error");
@@ -80,22 +132,22 @@ export function AiContact() {
 
         <div className="relative grid grid-cols-1 gap-[37px] px-[11px] pt-[39px] pb-[7px] md:gap-[47px] md:px-[39px] md:pt-[55px] md:pb-[41px] lg:grid-cols-[1fr_520px] lg:gap-10 lg:p-[46px] lg:pl-[66px] xl:grid-cols-[1fr_588px]">
           <Reveal className="max-md:px-2 lg:pt-[17px]">
-            <SectionTag tone="dark">Контакти</SectionTag>
+            <SectionTag tone="dark">{t.tag}</SectionTag>
             <p className="mt-6 font-pixel text-[13px] text-white/60 max-md:hidden">Make the right decision</p>
             <h2 className="mt-[20px] -ml-[0.06em] font-display text-[32px] leading-[1.05] font-bold tracking-[-0.03em] text-white md:mt-[13px] md:text-[46px] lg:mt-5 lg:text-[clamp(46px,4.03vw,58px)]">
-              Хочете
+              {t.title[0]}
               <br />
-              асистента
+              {t.title[1]}
               <br />
-              <span className="text-lime">на свій сайт?</span>
+              <span className="text-lime">{t.title[2]}</span>
             </h2>
             <p className="mt-[19px] font-body text-[15px] leading-[1.55] text-white/90 md:hidden">
-              Покажемо демо на вашому сайті.
+              {t.leadM[0]}
               <br />
-              Відповімо за 15 хвилин.
+              {t.leadM[1]}
             </p>
             <p className="mt-[19px] max-w-[460px] font-body text-[17px] leading-[1.55] text-white/90 max-md:hidden lg:mt-6">
-              Покажемо безкоштовне демо на вашому сайті. Відповімо протягом 15 хвилин.
+              {t.lead}
             </p>
             <div className="mt-[27px] flex flex-wrap gap-2.5 max-md:hidden lg:mt-8">
               {social.map((l) => (
@@ -120,40 +172,40 @@ export function AiContact() {
                 className="rounded-[32px] border border-white/12 bg-white/5 p-[19px] pt-[25px] backdrop-blur-[10px] md:p-[35px] md:pt-9 lg:p-[38px] lg:pt-9"
               >
                 <Honeypot />
-                <h3 className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-white md:text-[26px]">Безкоштовне демо</h3>
-                <p className="mt-2 font-body text-[15px] text-white/60 max-md:hidden">Покажемо, як асистент відповідатиме вашим клієнтам.</p>
+                <h3 className="font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.02em] text-white md:text-[26px]">{t.form}</h3>
+                <p className="mt-2 font-body text-[15px] text-white/60 max-md:hidden">{t.formLead}</p>
 
                 <div className="mt-[22px] flex flex-col gap-[18px] md:mt-[26px] md:gap-[14px]">
                   <label className={label}>
-                    ІМ&apos;Я
+                    {t.name}
                     <input
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       autoComplete="name"
-                      placeholder="Як до вас звертатися"
+                      placeholder={t.namePh}
                       aria-invalid={Boolean(errors.name)}
                       className={`${input} ${errors.name ? "border-[#ff5c39]" : "border-white/14"}`}
                     />
                     {err(errors.name)}
                   </label>
                   <label className={label}>
-                    ТЕЛЕФОН АБО TELEGRAM
+                    {t.contact}
                     <input
                       value={contact}
                       onChange={(e) => setContact(e.target.value)}
                       autoComplete="tel"
-                      placeholder="+380"
+                      placeholder={t.contactPh}
                       aria-invalid={Boolean(errors.contact)}
                       className={`${input} ${errors.contact ? "border-[#ff5c39]" : "border-white/14"}`}
                     />
                     {err(errors.contact)}
                   </label>
                   <label className={`${label} max-md:hidden`}>
-                    ВАШ САЙТ
+                    {t.site}
                     <input value={site} onChange={(e) => setSite(e.target.value)} inputMode="url" autoComplete="url" placeholder="https://" className={`${input} border-white/14`} />
                   </label>
                   <fieldset className="max-md:hidden">
-                    <legend className={label}>ТАРИФ</legend>
+                    <legend className={label}>{t.tariff}</legend>
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {tariffs.map((t) => (
                         <button
@@ -172,14 +224,14 @@ export function AiContact() {
                   </fieldset>
                 </div>
 
-                <Consent cls="mt-[34px] max-md:hidden lg:mt-[54px]" />
+                <Consent t={t} cls="mt-[34px] max-md:hidden lg:mt-[54px]" />
                 <Pill type="submit" disabled={status === "sending"} className="mt-6 w-full max-md:!pl-6 md:mt-4">
-                  {status === "sending" ? "Надсилаємо…" : "Отримати демо"}
+                  {status === "sending" ? t.sending : t.submit}
                 </Pill>
-                <Consent cls="mt-[14px] md:hidden" />
+                <Consent t={t} cls="mt-[14px] md:hidden" />
                 {status === "error" && (
                   <p role="alert" className="mt-3 font-body text-[13px] text-[#ff8a70]">
-                    Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.
+                    {t.failed}
                   </p>
                 )}
               </form>
@@ -193,12 +245,12 @@ export function AiContact() {
   );
 }
 
-function Consent({ cls }: { cls: string }) {
+function Consent({ cls, t }: { cls: string; t: (typeof T)[keyof typeof T] }) {
   return (
     <p className={`font-body text-[12px] leading-[1.5] text-white/45 ${cls}`}>
-      Натискаючи кнопку, ви погоджуєтеся з{" "}
-      <a href={socialLinks.privacy} className="underline underline-offset-2 hover:text-white/70">
-        політикою конфіденційності
+      {t.consent}{" "}
+      <a href={t.privacyHref} className="underline underline-offset-2 hover:text-white/70">
+        {t.privacy}
       </a>
       .
     </p>

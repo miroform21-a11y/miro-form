@@ -33,14 +33,22 @@ export const isArea = (v: unknown): v is Area => v === "site" || v === "brief";
 export const isLocale = (v: unknown): v is Locale => v === "uk" || v === "en";
 export const isSection = (area: Area, s: unknown): s is string => typeof s === "string" && SECTIONS[area].includes(s);
 
-/** Cheap structural check of a snapshot read back from the database */
+/**
+ * Sections added after the first publications: older snapshots (published versions, backups) lack them, so they
+ * are filled with the built-in content instead of making the whole snapshot invalid.
+ */
+const LATER_SECTIONS: Record<Area, readonly string[]> = { site: ["ai"], brief: [] };
+
+/** Cheap structural check of a snapshot read back from the database (fills in sections added later) */
 export function looksLikeSnapshot(v: unknown): v is CmsSnapshot {
   if (!v || typeof v !== "object") return false;
   const s = v as Record<string, Record<string, Record<string, unknown>>>;
   return AREAS.every((a) =>
     LOCALES.every((l) => {
       const doc = s[a]?.[l];
-      return !!doc && typeof doc === "object" && SECTIONS[a].every((k) => doc[k] !== null && typeof doc[k] === "object");
+      if (!doc || typeof doc !== "object") return false;
+      for (const k of LATER_SECTIONS[a]) if (doc[k] === undefined) doc[k] = defaultSection(a, l, k);
+      return SECTIONS[a].every((k) => doc[k] !== null && typeof doc[k] === "object");
     }),
   );
 }

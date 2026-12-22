@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { SectionHead, wrap } from "./parts";
 import { Carousel } from "./Carousel";
 import { ScaleBox } from "./motion";
+import type { Locale } from "@/i18n/locale";
 
 type Brand = {
   name: string;
@@ -21,7 +22,7 @@ type Brand = {
   selected?: boolean;
 };
 
-const brands: Brand[] = [
+const brandsUk: Brand[] = [
   {
     name: "Марія · beauty-студія",
     initials: "М",
@@ -82,6 +83,52 @@ const brands: Brand[] = [
   },
 ];
 
+const brandsEn: Brand[] = [
+  {
+    ...brandsUk[0],
+    name: "Maria · beauty studio",
+    initials: "M",
+    hello: "Hi! I can share prices and open slots for booking.",
+    ask: "Any slots for nails on Saturday?",
+    answer: (
+      <>
+        <b>Saturday:</b> 11:00, 2:30 and 5:00 pm. Shall I book you?
+      </>
+    ),
+    tone: "Friendly tone",
+  },
+  {
+    ...brandsUk[1],
+    name: "Dental Plus",
+    hello: "Good afternoon! I'm the clinic's online assistant.",
+    ask: "How much is a teeth cleaning?",
+    answer: (
+      <>
+        Professional cleaning — <b>from $120</b>, 60 minutes. Shall I find a time?
+      </>
+    ),
+    tone: "Formal tone",
+  },
+  {
+    ...brandsUk[2],
+    name: "Olivia · furniture store",
+    initials: "O",
+    hello: "Hi! I'm Olivia. I can help with prices, sizes and lead times.",
+    ask: "How much is a queen bed?",
+    answer: (
+      <>
+        <b>Scandi queen bed</b> — from $890, 14 days. Need a mattress too?
+      </>
+    ),
+    tone: "Caring tone",
+  },
+];
+
+const W = {
+  uk: { online: "● онлайн 24/7", input: "Напишіть питання…", color: "Ваш колір", carousel: "Приклади асистентів під бренд" },
+  en: { online: "● online 24/7", input: "Type your question…", color: "Your color", carousel: "Brand-styled assistant examples" },
+} as const;
+
 function SendIcon({ color }: { color: string }) {
   return (
     <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -91,7 +138,7 @@ function SendIcon({ color }: { color: string }) {
 }
 
 /** A static brand-styled chat widget preview (Figma «Chat widget — …», 300×417). */
-function Widget({ b }: { b: Brand }) {
+function Widget({ b, w }: { b: Brand; w: (typeof W)[keyof typeof W] }) {
   const fg = b.dark ? "text-white" : "text-[#050505]";
   const bubble = b.dark ? "bg-[#1c1c1c] text-white" : "bg-[#f0f0f0] text-[#050505]";
   return (
@@ -105,7 +152,7 @@ function Widget({ b }: { b: Brand }) {
         <span className="flex flex-col gap-[3px]">
           <span className={`font-display text-[11.7px] font-semibold ${fg}`}>{b.name}</span>
           <span className="font-body text-[9.6px]" style={{ color: b.online }}>
-            ● онлайн 24/7
+            {w.online}
           </span>
         </span>
       </div>
@@ -118,7 +165,7 @@ function Widget({ b }: { b: Brand }) {
       </div>
       <div className="mt-auto flex items-center gap-[9px] px-[12.5px] pb-[26px]">
         <span className={`flex h-[38px] flex-1 items-center rounded-full border px-[15px] font-body text-[10.8px] ${b.dark ? "border-white/12 bg-white/5 text-white/45" : "border-[#050505]/12 bg-[#050505]/5 text-[#050505]/45"}`}>
-          Напишіть питання…
+          {w.input}
         </span>
         <span className="grid size-[37px] place-items-center rounded-full" style={{ background: b.accent }}>
           <SendIcon color={b.accentText} />
@@ -129,35 +176,54 @@ function Widget({ b }: { b: Brand }) {
 }
 
 /** «Під ваш бренд (градієнт)» (Figma 463:290): three brand-styled widgets, the middle one "selected"; a carousel below 1024. */
-export function AiBrand() {
+export function AiBrand({ locale = "uk" }: { locale?: Locale }) {
+  const en = locale === "en";
+  const w = W[locale];
+  const brands = en ? brandsEn : brandsUk;
   return (
     <section className={`${wrap} pt-14 md:pt-[100px] lg:pt-[90px] lg:pb-[66px]`}>
       <SectionHead
         tone="light"
-        tag="Під ваш бренд"
+        tag={en ? "Your brand" : "Під ваш бренд"}
         title={
-          <>
-            Схожий на ваш
-            <br />
-            сайт, <span className="max-md:hidden">а </span>не на шаблон
-          </>
+          en ? (
+            <>
+              Looks like your
+              <br />
+              site, not a template
+            </>
+          ) : (
+            <>
+              Схожий на ваш
+              <br />
+              сайт, <span className="max-md:hidden">а </span>не на шаблон
+            </>
+          )
         }
-        lead="Колір, аватар, ім'я та манера спілкування — під ваш бренд. Ніхто не здогадається, що це готовий сервіс."
+        lead={en ? "Color, avatar, name and manner of speaking — all on brand. Nobody will guess it's an off-the-shelf service." : "Колір, аватар, ім'я та манера спілкування — під ваш бренд. Ніхто не здогадається, що це готовий сервіс."}
         leadMobile={
-          <>
-            Колір, аватар, ім&apos;я й манера —
-            <br />
-            під ваш бренд.
-          </>
+          en ? (
+            <>
+              Color, avatar, name and tone —
+              <br />
+              all on brand.
+            </>
+          ) : (
+            <>
+              Колір, аватар, ім&apos;я й манера —
+              <br />
+              під ваш бренд.
+            </>
+          )
         }
         leadWidth={305}
         className="lg:pr-[75px]"
       />
-      <Carousel label="Приклади асистентів під бренд" start={1} className="mt-10 lg:mt-14">
+      <Carousel en={en} label={w.carousel} start={1} className="mt-10 lg:mt-14">
         {brands.map((b) => (
           <ScaleBox key={b.name} w={404} h={600} className="rounded-[23px] border border-[#050505]/7 md:rounded-[26px] lg:rounded-[32px]" style={{ background: b.bg }}>
             <div className="absolute top-[43px] left-1/2 -translate-x-1/2">
-              <Widget b={b} />
+              <Widget b={b} w={w} />
               {b.selected && (
                 <>
                   <span aria-hidden="true" className="pointer-events-none absolute -inset-[6px] border-[1.5px] border-[#8cc700]">
@@ -166,7 +232,7 @@ export function AiBrand() {
                     ))}
                   </span>
                   <Image src="/images/ai/cursor.svg" alt="" width={20} height={20} className="pointer-events-none absolute top-[54px] left-[206px]" />
-                  <span className="absolute top-[72px] left-[224px] rounded-full bg-lime px-[14px] py-[9px] font-display text-[11px] font-medium whitespace-nowrap text-ink-2">Ваш колір</span>
+                  <span className="absolute top-[72px] left-[224px] rounded-full bg-lime px-[14px] py-[9px] font-display text-[11px] font-medium whitespace-nowrap text-ink-2">{w.color}</span>
                 </>
               )}
             </div>

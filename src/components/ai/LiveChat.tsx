@@ -3,18 +3,46 @@
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ASK_EVENT } from "./parts";
+import type { Locale } from "@/i18n/locale";
 
 type Turn = { role: "user" | "assistant"; content: string; at?: string };
 
-const hhmm = (d = new Date()) => d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
+const hhmmIn = (locale: string, d = new Date()) => d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 
-const GREETING = "Привіт! Я AI-асистент MIROFORM. Спитайте що завгодно — про ціни, запуск чи як я працюю.";
-const PRESET: Turn[] = [
-  { role: "user", content: "А якщо в мене зміниться ціна?" },
-  { role: "assistant", content: "Напишіть нам одне повідомлення — і вже за 2 хвилини я відповідаю клієнтам по-новому. Без програміста." },
-];
-const CHIPS = ["Скільки коштує?", "Як швидко запуск?", "Працює з Telegram?"];
-const FAIL = "Зараз не вдалося відповісти. Напишіть нам у Telegram — @MirooForm, відповімо за 15 хвилин.";
+const L = {
+  uk: {
+    greeting: "Привіт! Я AI-асистент MIROFORM. Спитайте що завгодно — про ціни, запуск чи як я працюю.",
+    preset: [
+      { role: "user", content: "А якщо в мене зміниться ціна?" },
+      { role: "assistant", content: "Напишіть нам одне повідомлення — і вже за 2 хвилини я відповідаю клієнтам по-новому. Без програміста." },
+    ] as Turn[],
+    chips: ["Скільки коштує?", "Як швидко запуск?", "Працює з Telegram?"],
+    fail: "Зараз не вдалося відповісти. Напишіть нам у Telegram — @MirooForm, відповімо за 15 хвилин.",
+    title: "MIROFORM · AI-асистент",
+    online: "онлайн · відповідає за 2 сек",
+    typing: "Асистент друкує",
+    label: "Ваше питання асистенту",
+    placeholder: "Напишіть своє питання…",
+    send: "Надіслати",
+    time: "uk-UA",
+  },
+  en: {
+    greeting: "Hi! I'm the MIROFORM AI assistant. Ask me anything — about pricing, launch or how I work.",
+    preset: [
+      { role: "user", content: "What if my prices change?" },
+      { role: "assistant", content: "Send us one message — and within 2 minutes I'm answering customers with the new prices. No developer needed." },
+    ] as Turn[],
+    chips: ["How much is it?", "How fast is launch?", "Works with Telegram?"],
+    fail: "I couldn't answer right now. Message us on Telegram — @MirooForm, we reply within 15 minutes.",
+    title: "MIROFORM · AI assistant",
+    online: "online · replies in 2 sec",
+    typing: "The assistant is typing",
+    label: "Your question for the assistant",
+    placeholder: "Type your question…",
+    send: "Send",
+    time: "en-US",
+  },
+} as const;
 
 /** Renders **bold** and line breaks of a (possibly still streaming) answer. */
 function rich(text: string): ReactNode {
@@ -39,8 +67,10 @@ function rich(text: string): ReactNode {
  * Live assistant embedded in the page (Figma 479:2890 «Живий приклад»): talks to /api/agent like the
  * floating widget, streams the answer in. The two preset turns are sent as history.
  */
-export function LiveChat() {
-  const [turns, setTurns] = useState<Turn[]>(PRESET);
+export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
+  const t = L[locale];
+  const hhmm = useCallback((d?: Date) => hhmmIn(t.time, d), [t]);
+  const [turns, setTurns] = useState<Turn[]>(t.preset);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
   const [used, setUsed] = useState<string[]>([]);
@@ -57,7 +87,7 @@ export function LiveChat() {
     setGreetAt(hhmm(new Date(now - 3 * 60_000)));
     const t = hhmm(new Date(now - 2 * 60_000));
     setTurns((prev) => prev.map((x) => (x.at ? x : { ...x, at: t })));
-  }, []);
+  }, [hhmm]);
 
   useEffect(() => {
     const el = logRef.current;
@@ -79,7 +109,7 @@ export function LiveChat() {
       const res = await fetch("/api/agent?site=miroform", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: "uk", messages: history.slice(-20).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({ lang: locale, messages: history.slice(-20).map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();
@@ -93,12 +123,12 @@ export function LiveChat() {
       if (!answer.trim()) throw new Error("empty");
       show(answer.trim());
     } catch {
-      show(FAIL);
+      show(t.fail);
     } finally {
       busyRef.current = false;
       setBusy(false);
     }
-  }, []);
+  }, [hhmm, locale, t]);
 
   useEffect(() => {
     const onAsk = (e: Event) => {
@@ -115,21 +145,22 @@ export function LiveChat() {
     inputRef.current?.focus();
   };
 
-  const all: Turn[] = [{ role: "assistant", content: GREETING, at: greetAt }, ...turns];
-  const chips = CHIPS.filter((c) => !used.includes(c));
+  const all: Turn[] = [{ role: "assistant", content: t.greeting, at: greetAt }, ...turns];
+  const typingLabel = t.typing;
+  const chips = t.chips.filter((c) => !used.includes(c));
 
   return (
     <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]">
       <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-[19px] md:h-[79px] md:px-[22px]">
         <Image src="/images/ai/ig-avatar.png" alt="" width={72} height={72} className="size-9 shrink-0 rounded-full object-cover md:size-[42px] lg:size-9" />
         <span className="flex min-w-0 flex-col gap-1">
-          <span className="truncate font-display text-[13px] font-semibold text-white md:text-[15px] lg:text-[13px]">MIROFORM · AI-асистент</span>
+          <span className="truncate font-display text-[13px] font-semibold text-white md:text-[15px] lg:text-[13px]">{t.title}</span>
           <span className="flex items-center gap-1.5 font-body text-[12px] text-lime/90 md:text-[14px] lg:text-[12px]">
             <span className="relative grid size-[7px] place-items-center">
               <span className="absolute inset-0 animate-ping rounded-full bg-lime/70" />
               <span className="relative size-[7px] animate-pulse rounded-full bg-lime" />
             </span>
-            онлайн · відповідає за 2 сек
+            {t.online}
           </span>
         </span>
       </div>
@@ -137,7 +168,7 @@ export function LiveChat() {
       <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:thin] md:px-[22px] lg:px-[19px]" aria-live="polite">
         {all.map((t, i) =>
           t.role === "assistant" && !t.content ? (
-            <span key={i} className="flex w-fit gap-1 rounded-[18px] bg-white/8 px-4 py-[15px]" aria-label="Асистент друкує">
+            <span key={i} className="flex w-fit gap-1 rounded-[18px] bg-white/8 px-4 py-[15px]" aria-label={typingLabel}>
               {[0, 1, 2].map((d) => (
                 <i key={d} className="size-1.5 animate-pulse rounded-full bg-white/60" style={{ animationDelay: `${d * 0.18}s` }} />
               ))}
@@ -181,7 +212,7 @@ export function LiveChat() {
         )}
         <form onSubmit={submit} className="flex h-12 items-center md:h-14 lg:h-12 gap-2 rounded-full border border-white/12 bg-white/6 pr-1.5 pl-5">
           <label htmlFor="ai-live-input" className="sr-only">
-            Ваше питання асистенту
+            {t.label}
           </label>
           <input
             id="ai-live-input"
@@ -190,13 +221,13 @@ export function LiveChat() {
             onChange={(e) => setDraft(e.target.value)}
             maxLength={1500}
             autoComplete="off"
-            placeholder="Напишіть своє питання…"
+            placeholder={t.placeholder}
             className="min-w-0 flex-1 bg-transparent font-body text-[16px] text-white outline-none placeholder:text-white/40 lg:text-[14px]"
           />
           <button
             type="submit"
             disabled={busy || !draft.trim()}
-            aria-label="Надіслати"
+            aria-label={t.send}
             className="grid size-9 shrink-0 place-items-center rounded-full bg-lime transition-opacity disabled:opacity-50"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">

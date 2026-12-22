@@ -23,7 +23,7 @@ const orgId = `${siteUrl}/#organization`;
 const websiteId = `${siteUrl}/#website`;
 
 /** Indexable pages that exist in both languages (they link to each other with hreflang) */
-const translatedPages = ["home", "privacy"] as const;
+const translatedPages = ["home", "privacy", "ai"] as const;
 
 /** hreflang alternates for a page that has a translation; Ukrainian is the default (x-default). */
 export function languageAlternates(path: string): Record<string, string> | undefined {
