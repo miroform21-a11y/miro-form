@@ -35,6 +35,12 @@ const client = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
 /** Local preview without a key: AGENT_DEMO=1 on a local machine only (never on Vercel), answers are canned. */
 const demo = !client && process.env.AGENT_DEMO === "1" && !process.env.VERCEL;
 
+/**
+ * No key yet on our own site: the widget still shows and takes contacts (they go to Telegram), with honest
+ * canned replies instead of AI. Client sites stay hidden until the key is there.
+ */
+const offlineFor = (site: AgentSite | undefined) => !client && !demo && !!site?.internal;
+
 const say = {
   uk: {
     refusal: "Вибачте, з цим не допоможу. Запитайте про наші послуги.",
@@ -47,6 +53,18 @@ const say = {
     limit: "The assistant can't answer right now. Please leave your contact in the form on the site — you'll get a reply.",
   },
 };
+
+function offlineAnswer(question: string, locale: Locale, lead: boolean): string {
+  const q = question.toLowerCase();
+  if (locale === "en") {
+    if (lead) return "Thank you! I've passed your contact to a manager — we'll get back to you within 15 minutes during working hours.";
+    if (/price|cost|how much|budget/.test(q)) return "The price depends on the task. Leave your **name and phone or Telegram** here — a manager will calculate it and reply within 15 minutes. Or message us on Telegram: **@MirooForm**.";
+    return "A manager will answer this one personally. Leave your **name and phone or Telegram** here — we'll reply within 15 minutes. Or message us right away on Telegram: **@MirooForm**.";
+  }
+  if (lead) return "Дякую! Передав ваш контакт менеджеру — напишемо протягом 15 хвилин у робочий час.";
+  if (/скільки|ціна|вартість|кошту|бюджет/.test(q)) return "Вартість залежить від задачі. Залиште тут **ім'я і телефон або Telegram** — менеджер порахує і відповість за 15 хвилин. Або пишіть одразу в Telegram: **@MirooForm**.";
+  return "На це питання краще відповість менеджер. Залиште тут **ім'я і телефон або Telegram** — напишемо за 15 хвилин. Або пишіть одразу в Telegram: **@MirooForm**.";
+}
 
 function demoAnswer(question: string, locale: Locale, lead: boolean): string {
   const q = question.toLowerCase();
@@ -192,7 +210,7 @@ export async function OPTIONS(request: Request) {
 
 export async function GET(request: Request) {
   const site = await resolveSite(new URL(request.url).searchParams.get("site"));
-  const enabled = Boolean((client || demo) && site && site.works);
+  const enabled = Boolean((client || demo || offlineFor(site)) && site && site.works);
   const c = site?.config;
   const ui =
     enabled && c
@@ -208,7 +226,8 @@ export async function POST(request: Request) {
     site = await resolveSite(new URL(request.url).searchParams.get("site"));
     if (!site || !originAllowed(site, origin)) return json(403, { ok: false });
     const headers = cors(site, origin);
-    if (!client && !demo) return json(503, { ok: false }, headers);
+    const offline = offlineFor(site);
+    if (!client && !demo && !offline) return json(503, { ok: false }, headers);
     if (!site.works) return json(403, { ok: false, reason: "off" }, headers);
 
     const ip = clientKey(request);
@@ -263,7 +282,7 @@ export async function POST(request: Request) {
         ? await sendLead(activeSite, locale, { name: question.replace(/[\d+@()\-\s]{6,}.*/, "").trim().slice(0, 40) || "Гість", contact, summary: turns.map((t) => t.content).join(" / ").slice(0, 400) }, page)
         : null;
       const lead = sent?.lead ?? null;
-      const answer = demoAnswer(question, locale, !!lead);
+      const answer = offline ? offlineAnswer(question, locale, !!lead) : demoAnswer(question, locale, !!lead);
       const enc = new TextEncoder();
       return textStream(
         new ReadableStream<Uint8Array>({
@@ -272,7 +291,7 @@ export async function POST(request: Request) {
               controller.enqueue(enc.encode(answer.slice(i, i + 4)));
               await new Promise((r) => setTimeout(r, 20));
             }
-            await finish(answer, "demo", { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 }, lead);
+            await finish(answer, offline ? "offline" : "demo", { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, cost: 0 }, lead);
             controller.close();
           },
         }),
