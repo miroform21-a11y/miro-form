@@ -25,6 +25,7 @@ import { HttpError, clientKey, isContact, isRecord, kyivTime, readJson, sha256, 
 export const maxDuration = 60;
 
 const MODEL = process.env.AGENT_MODEL || "claude-opus-5-5";
+const HAS_FALLBACKS = /^claude-(fable|mythos|opus-5|sonnet-5-5)/.test(MODEL);
 const MAX_BODY = 24 * 1024;
 const MAX_TURNS = 20; // messages kept from the conversation
 const MAX_MESSAGE = 1500; // characters per visitor message
@@ -319,8 +320,8 @@ export async function POST(request: Request) {
             const run = api.beta.messages.stream({
               model: MODEL,
               max_tokens: 2048,
-              betas: ["server-side-fallback-2026-07-01"],
-              fallbacks: "default",
+              // server-side fallbacks exist only on the larger models; Haiku takes the request without them
+              ...(HAS_FALLBACKS ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
               output_config: { effort: "low" },
               system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
               tools: [leadTool],
