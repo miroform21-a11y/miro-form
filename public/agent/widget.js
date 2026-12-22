@@ -124,6 +124,7 @@
       ".rs{margin-left:auto;background:rgba(255,255,255,.08);border:0;width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none;opacity:.8}" +
       ".log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain;scrollbar-width:none}.log::-webkit-scrollbar{display:none;width:0}" +
       ".m{max-width:85%;padding:12px 16px;border-radius:20px;font:400 14.5px/1.45 Inter,system-ui,sans-serif;word-wrap:break-word}" +
+      ".tm{float:right;margin:7px -6px -5px 12px;font:400 10.5px/1 Inter,system-ui,sans-serif;opacity:.5;white-space:nowrap}" +
       ".m.a{background:#1f1f1f;align-self:flex-start;border-bottom-left-radius:6px}" +
       ".m.u{background:" + accent + ";color:" + fg + ";align-self:flex-end;border-bottom-right-radius:6px}" +
       ".m b{font-weight:700}" +
@@ -158,18 +159,32 @@
     var panel = $(".panel"), btn = $(".btn"), log = $(".log"), chips = $(".chips"), form = $(".f"), input = $(".in"), sendBtn = $(".sb");
     var busy = false;
 
-    function bubble(role, html) {
+    // message time, as in messengers: HH:MM in the corner of the bubble
+    function hhmm(t) { var d = new Date(t); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
+    function bubble(role, html, t) {
       var d = document.createElement("div");
       d.className = "m " + (role === "user" ? "u" : "a");
-      d.innerHTML = html;
+      d.innerHTML = "<span class='tx'>" + html + "</span>";
+      if (t) stamp(d, t);
       log.appendChild(d);
       log.scrollTop = log.scrollHeight;
       return d;
     }
+    function stamp(d, t) {
+      var old = d.querySelector(".tm");
+      if (old) old.remove();
+      var s = document.createElement("span");
+      s.className = "tm"; s.textContent = hhmm(t);
+      d.appendChild(s);
+    }
+    function fill(d, html) { d.querySelector(".tx").innerHTML = html; }
+    var openedAt = 0;
+    try { openedAt = +sessionStorage.getItem(KEY + ":t") || 0; } catch (e) {}
     function draw() {
       log.innerHTML = "";
-      bubble("assistant", render(T.greeting));
-      history.forEach(function (m) { bubble(m.role, render(m.content)); });
+      if (!openedAt) { openedAt = Date.now(); try { sessionStorage.setItem(KEY + ":t", String(openedAt)); } catch (e) {} }
+      bubble("assistant", render(T.greeting), history.length && history[0].t ? Math.min(history[0].t, openedAt) : openedAt);
+      history.forEach(function (m) { bubble(m.role, render(m.content), m.t); });
       chips.innerHTML = "";
       chips.style.display = history.length ? "none" : "flex";
       T.chips.forEach(function (c) {
@@ -222,7 +237,7 @@
       }
     }
     $(".x").onclick = function () { toggle(false); };
-    $(".rs").onclick = function () { if (busy) return; history = []; conv = ""; save(); draw(); };
+    $(".rs").onclick = function () { if (busy) return; history = []; conv = ""; openedAt = 0; try { sessionStorage.removeItem(KEY + ":t"); } catch (e) {} save(); draw(); };
     // the greeting pops up by itself once per visit, when the client set a delay
     var delay = ui && ui.autoOpenSec > 0 ? ui.autoOpenSec : 0;
     var seen = false;
@@ -247,9 +262,10 @@
       if (!q || busy) return;
       busy = true; sendBtn.disabled = true; input.value = "";
       chips.style.display = "none";
-      history.push({ role: "user", content: q.slice(0, 1500) });
+      var now = Date.now();
+      history.push({ role: "user", content: q.slice(0, 1500), t: now });
       if (!conv) conv = uuid();
-      bubble("user", render(q));
+      bubble("user", render(q), now);
       var out = bubble("assistant", "<span class='ty'><i></i><i></i><i></i></span>");
       var answer = "";
 
@@ -258,7 +274,7 @@
         mode: "cors",
         credentials: "omit",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: lang, conversation: conv, page: location.href, messages: history }),
+        body: JSON.stringify({ lang: lang, conversation: conv, page: location.href, messages: history.map(function (m) { return { role: m.role, content: m.content }; }) }),
       })
         .then(function (res) {
           if (!res.ok || !res.body) throw new Error(res.status === 429 ? "busy" : "fail");
@@ -268,7 +284,7 @@
             return reader.read().then(function (r) {
               if (r.done) return;
               answer += dec.decode(r.value, { stream: true });
-              if (answer.trim()) { out.innerHTML = render(answer); log.scrollTop = log.scrollHeight; }
+              if (answer.trim()) { fill(out, render(answer)); log.scrollTop = log.scrollHeight; }
               return pump();
             });
           }
@@ -276,11 +292,14 @@
         })
         .then(function () {
           if (!answer.trim()) throw new Error("fail");
-          history.push({ role: "assistant", content: answer.trim() });
+          var done = Date.now();
+          stamp(out, done);
+          history.push({ role: "assistant", content: answer.trim(), t: done });
           save();
         })
         .catch(function (e) {
-          out.innerHTML = render(e && e.message === "busy" ? T.busy : T.error);
+          fill(out, render(e && e.message === "busy" ? T.busy : T.error));
+          stamp(out, Date.now());
           history.pop(); // the unanswered question is not kept, so the next request stays valid
           save();
         })
