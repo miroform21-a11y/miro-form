@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type CSSProperties, type ElementType, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ElementType, type ReactNode } from "react";
 
 type RevealProps = {
   children: ReactNode;
@@ -15,17 +15,19 @@ type RevealProps = {
 /** Fades and lifts its content in once it scrolls into view. */
 export function Reveal({ children, as: Tag = "div", className = "", delay = 0, style, id }: RevealProps) {
   const ref = useRef<HTMLElement>(null);
+  // Kept in state (not only a classList.add) so a re-render with a new className can't drop it.
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || visible) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
+            setVisible(true);
+            observer.disconnect();
           }
         }
       },
@@ -34,13 +36,13 @@ export function Reveal({ children, as: Tag = "div", className = "", delay = 0, s
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [visible]);
 
   return (
     <Tag
       ref={ref}
       id={id}
-      className={`reveal ${className}`}
+      className={`reveal${visible ? " is-visible" : ""} ${className}`}
       style={{ ...style, "--reveal-delay": `${delay}ms` } as CSSProperties}
     >
       {children}

@@ -185,9 +185,42 @@
       panel.classList.toggle("on", on);
       btn.querySelector(".dot").style.display = "none";
       if (on) { draw(); setTimeout(function () { if (window.innerWidth > 520) input.focus(); }, 50); }
+      if (typeof shade === "function") shade();
     }
 
     btn.onclick = function () { toggle(!panel.classList.contains("on")); };
+    // A page block marked data-agent-hide (e.g. a chat already built into the page) hides the
+    // launcher while it is on screen, so there are never two assistants at once.
+    host.style.transition = "opacity .3s ease, visibility .3s";
+    var inView = [];
+    function shade() {
+      var hide = inView.length > 0 && !panel.classList.contains("on");
+      host.style.opacity = hide ? "0" : "1";
+      host.style.visibility = hide ? "hidden" : "visible";
+    }
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          var i = inView.indexOf(e.target);
+          if (e.isIntersecting && i < 0) inView.push(e.target);
+          if (!e.isIntersecting && i >= 0) inView.splice(i, 1);
+        });
+        shade();
+      }, { threshold: 0.12 });
+      var watched = [];
+      var scan = function () {
+        inView = inView.filter(function (el) { return document.contains(el); });
+        var els = document.querySelectorAll("[data-agent-hide]");
+        for (var n = 0; n < els.length; n++) if (watched.indexOf(els[n]) < 0) { watched.push(els[n]); io.observe(els[n]); }
+        shade();
+      };
+      scan();
+      // pages that change without a reload (client-side navigation) bring new blocks
+      if (window.MutationObserver) {
+        var t = 0;
+        new MutationObserver(function () { clearTimeout(t); t = setTimeout(scan, 200); }).observe(document.body, { childList: true, subtree: true });
+      }
+    }
     $(".x").onclick = function () { toggle(false); };
     $(".rs").onclick = function () { if (busy) return; history = []; conv = ""; save(); draw(); };
     // the greeting pops up by itself once per visit, when the client set a delay

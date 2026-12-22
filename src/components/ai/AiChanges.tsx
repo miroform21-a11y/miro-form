@@ -8,7 +8,7 @@ import { SectionHead, darkInner, darkOuter, darkRadius } from "./parts";
 export function AiChanges({ locale = "uk" }: { locale?: Locale }) {
   const en = locale === "en";
   return (
-    <section id="how" className={`${darkOuter} scroll-mt-6 pt-14 md:pt-[100px] lg:pt-10 lg:pb-5`}>
+    <section id="how" data-agent-hide="" className={`${darkOuter} scroll-mt-6 pt-14 md:pt-[100px] lg:pt-10 lg:pb-5`}>
       <div className={`relative overflow-hidden bg-ink pt-10 pb-5 md:pt-14 md:pb-10 lg:pt-[60px] lg:pb-[60px] ${darkRadius} ${darkInner}`}>
         <SectionHead
           tone="dark"
