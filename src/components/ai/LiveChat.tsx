@@ -28,7 +28,7 @@ const L = {
     ] as Turn[],
     chips: ["Скільки коштує?", "Як швидко запуск?", "Працює з Telegram?"],
     fail: "Зараз не вдалося відповісти. Напишіть нам у Telegram — @MirooForm, відповімо за 15 хвилин.",
-    title: "MIROFORM · AI-асистент",
+    title: "MIROFORM AI",
     online: "онлайн · відповідає за 2 сек",
     typing: "Асистент друкує",
     label: "Ваше питання асистенту",
@@ -44,7 +44,7 @@ const L = {
     ] as Turn[],
     chips: ["How much is it?", "How fast is launch?", "Works with Telegram?"],
     fail: "I couldn't answer right now. Message us on Telegram — @MirooForm, we reply within 15 minutes.",
-    title: "MIROFORM · AI assistant",
+    title: "MIROFORM AI",
     online: "online · replies in 2 sec",
     typing: "The assistant is typing",
     label: "Your question for the assistant",
@@ -57,6 +57,9 @@ const L = {
 /** Window D «Синьо-лаймове сяйво» (Figma 540:171), the same look as the floating widget on our site */
 const AURORA =
   "radial-gradient(420px 320px at 92% -6%,rgba(47,107,255,.62),transparent 70%),radial-gradient(380px 300px at -8% 96%,rgba(174,238,5,.24),transparent 70%),radial-gradient(340px 260px at 108% 64%,rgba(122,60,255,.32),transparent 70%),#07080C";
+
+/** Dark inner edge, so the glow never reaches the border and the outline reads the same all round */
+const EDGE = "inset 0 0 0 1px rgba(255,255,255,.1), inset 0 0 28px 10px #07080C";
 
 /** Renders **bold** and line breaks of a (possibly still streaming) answer. */
 function rich(text: string): ReactNode {
@@ -171,7 +174,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
   const chips = t.chips.filter((c) => !used.includes(c));
 
   return (
-    <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] border border-white/10 md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]" style={{ background: AURORA }}>
+    <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]" style={{ background: AURORA, boxShadow: EDGE }}>
       <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-[19px] md:h-[79px] md:px-[22px]">
         <Image src="/images/ai/ig-avatar.png" alt="" width={72} height={72} className="size-9 shrink-0 rounded-full object-cover md:size-[42px] lg:size-9" />
         <span className="flex min-w-0 flex-col gap-1">
@@ -186,7 +189,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
         </span>
       </div>
 
-      <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 md:px-[22px] lg:px-[19px]" aria-live="polite">
+      <div ref={logRef} data-lenis-prevent className="flex min-h-0 flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 md:px-[22px] lg:px-[19px]" aria-live="polite">
         {all.map((t, i) =>
           t.role === "assistant" && !t.content ? (
             <span key={i} className="flex w-fit gap-1 rounded-[18px] rounded-bl-md bg-white/9 px-4 py-[15px] backdrop-blur-md" aria-label={typingLabel}>

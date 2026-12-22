@@ -123,6 +123,7 @@
       "<button class='btn' type='button' aria-label='" + esc(T.open) + "'>" + classicIcon + "</button>";
     var host = document.createElement("div");
     host.setAttribute("data-mf-agent", "");
+    host.setAttribute("data-lenis-prevent", ""); // smooth-scroll libraries must not eat the wheel inside the chat
     host.style.cssText = "position:fixed;z-index:2147483000;bottom:0;" + side + ":0;";
     document.body.appendChild(host);
     var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
@@ -191,6 +192,7 @@
         // window D: blue-lime glow
         ".panel{background:radial-gradient(260px 220px at 92% -4%,rgba(47,107,255,.62),transparent 70%),radial-gradient(240px 200px at -8% 92%,rgba(174,238,5,.26),transparent 70%),radial-gradient(220px 180px at 108% 62%,rgba(122,60,255,.32),transparent 70%),#07080C;border-color:rgba(255,255,255,.1)}" +
         ".hd,.f{border-color:rgba(255,255,255,.08)}" +
+        ".panel{border:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 0 28px 10px #07080C,0 24px 80px rgba(0,0,0,.6)}" +
         ".m.a{background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}" +
         ".m.u{background:#fff;color:#0a0a0a}" +
         ".chip{border:0;background:rgba(255,255,255,.08)}.chip:hover{background:rgba(255,255,255,.14);color:#fff}" +
