@@ -165,7 +165,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
         </span>
       </div>
 
-      <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:thin] md:px-[22px] lg:px-[19px]" aria-live="polite">
+      <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 md:px-[22px] lg:px-[19px]" aria-live="polite">
         {all.map((t, i) =>
           t.role === "assistant" && !t.content ? (
             <span key={i} className="flex w-fit gap-1 rounded-[18px] bg-white/8 px-4 py-[15px]" aria-label={typingLabel}>
