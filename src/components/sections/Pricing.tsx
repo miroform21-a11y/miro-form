@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import type { Plan } from "@/data/pricing";
 import type { Locale } from "@/i18n/locale";
@@ -9,6 +10,7 @@ import { SectionTag } from "@/components/ui/SectionTag";
 import { Reveal } from "@/components/ui/Reveal";
 import { PillButton } from "@/components/ui/PillButton";
 import { LeadCard } from "@/components/ui/LeadCard";
+import Link from "next/link";
 import { CountUp } from "@/components/ui/CountUp";
 import { formatPrice, priceAffixes, priceAmount } from "@/lib/price";
 
@@ -221,12 +223,28 @@ function CompactPlanCard({ plan, locale, t, hidePrice }: { plan: Plan; locale: L
   );
 }
 
-function CompactCustomCard({ t }: { t: PricingContent }) {
+
+/** Ukrainian site: the «AI & Custom» card leads to the AI-assistant page; English keeps the lead popup. */
+function CustomCardShell({ t, locale, className, children }: { t: PricingContent; locale: Locale; className: string; children: ReactNode }) {
+  if (locale === "uk")
+    return (
+      <Link href="/ai-asystent" aria-label={`${t.customPlan.title} — Перейти`} className={`group/pill pop-trigger focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime ${className}`}>
+        {children}
+      </Link>
+    );
+  return (
+    <LeadCard preset={t.customPlan.lead} label={`${t.customPlan.title} — ${t.discussLabel}`} className={className}>
+      {children}
+    </LeadCard>
+  );
+}
+
+function CompactCustomCard({ t, locale }: { t: PricingContent; locale: Locale }) {
   const { customPlan, discounts, customPlanMobile: m } = t;
   return (
-    <LeadCard
-      preset={customPlan.lead}
-      label={`${customPlan.title} — ${t.discussLabel}`}
+    <CustomCardShell
+      t={t}
+      locale={locale}
       className="relative block overflow-hidden rounded-[28px] border border-white/8 bg-card-2 px-6 pt-[42px] pb-7 transition-[translate,box-shadow] duration-500 ease-(--ease-smooth) hover:-translate-y-1.5 active:-translate-y-1 hover:border-white/16 md:col-span-2"
     >
       <Image
@@ -255,7 +273,7 @@ function CompactCustomCard({ t }: { t: PricingContent }) {
           </div>
         </div>
         <PillButton as="span" circleWidth={56} className="h-[60px] w-full pr-[7px] pl-[33px]">
-          {t.discuss}
+          {locale === "uk" ? "Перейти" : t.discuss}
         </PillButton>
       </div>
 
@@ -266,7 +284,7 @@ function CompactCustomCard({ t }: { t: PricingContent }) {
         <div className="my-5 h-px bg-white/30 md:my-0 md:h-auto md:w-px" />
         <Discount d={discounts[1]} mobile />
       </div>
-    </LeadCard>
+    </CustomCardShell>
   );
 }
 
@@ -339,12 +357,12 @@ function DesktopPlanCard({ plan, locale, t, hidePrice }: { plan: Plan; locale: L
   );
 }
 
-function DesktopCustomCard({ t }: { t: PricingContent }) {
+function DesktopCustomCard({ t, locale }: { t: PricingContent; locale: Locale }) {
   const { customPlan, discounts } = t;
   return (
-    <LeadCard
-      preset={customPlan.lead}
-      label={`${customPlan.title} — ${t.discussLabel}`}
+    <CustomCardShell
+      t={t}
+      locale={locale}
       className="relative flex h-[400px] gap-[33px] overflow-hidden rounded-[36px] border border-white/8 bg-card-2 p-10 transition-[translate,box-shadow] duration-500 ease-(--ease-smooth) hover:-translate-y-1.5 active:-translate-y-1 hover:border-white/16"
     >
       <Image
@@ -367,7 +385,7 @@ function DesktopCustomCard({ t }: { t: PricingContent }) {
           </div>
         </div>
         <PillButton as="span" circleWidth={56} className="h-[60px] w-[277px] pr-[7px] pl-[33px]">
-          {t.discuss}
+          {locale === "uk" ? "Перейти" : t.discuss}
         </PillButton>
       </div>
 
@@ -381,7 +399,7 @@ function DesktopCustomCard({ t }: { t: PricingContent }) {
           <Discount d={discounts[1]} />
         </div>
       </div>
-    </LeadCard>
+    </CustomCardShell>
   );
 }
 
@@ -423,7 +441,7 @@ export function Pricing({
             </Reveal>
           ))}
           <Reveal className="lg:col-span-2">
-            <CompactCustomCard t={t} />
+            <CompactCustomCard t={t} locale={locale} />
           </Reveal>
         </div>
 
@@ -437,7 +455,7 @@ export function Pricing({
             ))}
           </div>
           <Reveal>
-            <DesktopCustomCard t={t} />
+            <DesktopCustomCard t={t} locale={locale} />
           </Reveal>
         </div>
       </div>

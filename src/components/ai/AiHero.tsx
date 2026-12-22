@@ -71,7 +71,9 @@ export function AiHero() {
       <Parallax speed={0.1} className="absolute top-[71px] left-[-56px] z-0 w-[121px] md:top-[273px] md:left-[-30px] md:w-[167.5px] lg:top-[423px] lg:left-[calc(50%-685px)] lg:w-[279.5px]">
         <Image src="/images/ai/asterisk.png" alt="" width={559} height={679} priority className="float w-full select-none" />
       </Parallax>
-      <Parallax speed={0.16} className="absolute top-[70px] left-[calc(50%+105px)] z-0 w-[90.4px] md:top-[55px] md:left-[calc(50%+292px)] md:w-[203.7px] lg:top-[293px] lg:left-[calc(50%+350px)] lg:w-[370.4px]">
+      {/* 390: static (no float / parallax, which made it shake on scroll), pushed to the screen edge clear of the title */}
+      <Image src="/images/ai/glass-star.png" alt="" aria-hidden="true" width={740} height={741} priority className="pointer-events-none absolute top-[84px] left-[calc(50%+128px)] z-0 w-[84px] select-none md:hidden" />
+      <Parallax speed={0.16} className="absolute z-0 max-md:hidden md:top-[55px] md:left-[calc(50%+292px)] md:w-[203.7px] lg:top-[293px] lg:left-[calc(50%+350px)] lg:w-[370.4px]">
         <Image src="/images/ai/glass-star.png" alt="" width={740} height={741} priority className="float w-full select-none [animation-delay:-3s]" />
       </Parallax>
 

@@ -4,7 +4,9 @@ import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ASK_EVENT } from "./parts";
 
-type Turn = { role: "user" | "assistant"; content: string };
+type Turn = { role: "user" | "assistant"; content: string; at?: string };
+
+const hhmm = (d = new Date()) => d.toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
 
 const GREETING = "Привіт! Я AI-асистент MIROFORM. Спитайте що завгодно — про ціни, запуск чи як я працюю.";
 const PRESET: Turn[] = [
@@ -41,11 +43,21 @@ export function LiveChat() {
   const [turns, setTurns] = useState<Turn[]>(PRESET);
   const [draft, setDraft] = useState("");
   const [busy, setBusy] = useState(false);
+  const [used, setUsed] = useState<string[]>([]);
+  const [greetAt, setGreetAt] = useState("");
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const busyRef = useRef(false);
   const turnsRef = useRef(turns);
   turnsRef.current = turns;
+
+  // preset times are set on the client only, so server and client HTML match
+  useEffect(() => {
+    const now = Date.now();
+    setGreetAt(hhmm(new Date(now - 3 * 60_000)));
+    const t = hhmm(new Date(now - 2 * 60_000));
+    setTurns((prev) => prev.map((x) => (x.at ? x : { ...x, at: t })));
+  }, []);
 
   useEffect(() => {
     const el = logRef.current;
@@ -58,15 +70,16 @@ export function LiveChat() {
     busyRef.current = true;
     setBusy(true);
     setDraft("");
-    const history: Turn[] = [...turnsRef.current.filter((t) => t.content), { role: "user", content: q }];
+    const history: Turn[] = [...turnsRef.current.filter((t) => t.content), { role: "user", content: q, at: hhmm() }];
     setTurns([...history, { role: "assistant", content: "" }]);
     let answer = "";
-    const show = (text: string) => setTurns([...history, { role: "assistant", content: text }]);
+    const answerAt = hhmm();
+    const show = (text: string) => setTurns([...history, { role: "assistant", content: text, at: answerAt }]);
     try {
       const res = await fetch("/api/agent?site=miroform", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: "uk", messages: history.slice(-20) }),
+        body: JSON.stringify({ lang: "uk", messages: history.slice(-20).map(({ role, content }) => ({ role, content })) }),
       });
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();
@@ -102,16 +115,20 @@ export function LiveChat() {
     inputRef.current?.focus();
   };
 
-  const all: Turn[] = [{ role: "assistant", content: GREETING }, ...turns];
+  const all: Turn[] = [{ role: "assistant", content: GREETING, at: greetAt }, ...turns];
+  const chips = CHIPS.filter((c) => !used.includes(c));
 
   return (
-    <div className="flex h-[548px] flex-col overflow-hidden rounded-[24px] border border-white/10 bg-[#0a0a0a] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]">
+    <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]">
       <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-[19px] md:h-[79px] md:px-[22px]">
         <Image src="/images/ai/ig-avatar.png" alt="" width={72} height={72} className="size-9 shrink-0 rounded-full object-cover md:size-[42px] lg:size-9" />
         <span className="flex min-w-0 flex-col gap-1">
           <span className="truncate font-display text-[13px] font-semibold text-white md:text-[15px] lg:text-[13px]">MIROFORM · AI-асистент</span>
           <span className="flex items-center gap-1.5 font-body text-[12px] text-lime/90 md:text-[14px] lg:text-[12px]">
-            <span className="size-[7px] rounded-full bg-lime" />
+            <span className="relative grid size-[7px] place-items-center">
+              <span className="absolute inset-0 animate-ping rounded-full bg-lime/70" />
+              <span className="relative size-[7px] animate-pulse rounded-full bg-lime" />
+            </span>
             онлайн · відповідає за 2 сек
           </span>
         </span>
@@ -128,30 +145,40 @@ export function LiveChat() {
           ) : (
             <p
               key={i}
-              className={`w-fit max-w-[250px] rounded-[18px] px-4 py-3 font-body text-[14px] leading-[1.45] md:max-w-[420px] md:text-[16.3px] lg:max-w-[362px] lg:text-[14px] [&_b]:font-bold ${
+              className={`w-fit max-w-[82%] rounded-[18px] px-4 py-3 font-body text-[14px] leading-[1.45] md:max-w-[420px] md:text-[16.3px] lg:max-w-[362px] lg:text-[14px] [&_b]:font-bold ${
                 t.role === "user" ? "ml-auto bg-lime text-ink-2" : "bg-white/8 text-white"
               }`}
             >
               {rich(t.content)}
+              {t.at && (
+                <span className={`mt-1 block text-right text-[10.5px] leading-none md:text-[12px] lg:text-[10.5px] ${t.role === "user" ? "text-ink-2/55" : "text-white/40"}`}>
+                  {t.at}
+                </span>
+              )}
             </p>
           ),
         )}
       </div>
 
       <div className="shrink-0 px-[13px] pb-[16px] md:px-[22px] md:pb-6 lg:px-[19px] lg:pb-5">
+        {chips.length > 0 && (
         <div className="mb-3 flex flex-wrap gap-2">
-          {CHIPS.map((c) => (
+          {chips.map((c) => (
             <button
               key={c}
               type="button"
               disabled={busy}
-              onClick={() => void ask(c)}
+              onClick={() => {
+                setUsed((u) => [...u, c]);
+                void ask(c);
+              }}
               className="shrink-0 rounded-full border border-lime/50 px-3 py-2 font-body text-[12px] whitespace-nowrap text-lime md:text-[14px] lg:text-[12px] transition-colors hover:bg-lime/10 disabled:opacity-50"
             >
               {c}
             </button>
           ))}
         </div>
+        )}
         <form onSubmit={submit} className="flex h-12 items-center md:h-14 lg:h-12 gap-2 rounded-full border border-white/12 bg-white/6 pr-1.5 pl-5">
           <label htmlFor="ai-live-input" className="sr-only">
             Ваше питання асистенту

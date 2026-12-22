@@ -15,9 +15,9 @@ const cards: Card[] = [
     text: "Знає ваш сайт: ціни, терміни, доставку, графік — і відповідає по\u00a0суті.",
     bg: "#050505",
     dark: true,
-    textW: 278,
+    textW: 335,
     visual: (
-      <span className="absolute top-[75px] left-[39px] flex h-[71px] w-[167px] items-center rounded-full bg-[linear-gradient(90deg,#455cff_0%,#6bb8f2_55%,#aded05_100%)] pl-[27.5px] font-display text-[29.5px] font-bold text-white [text-shadow:0_2px_6px_rgba(0,0,77,0.25)]">
+      <span className="absolute top-[75px] left-[39px] flex h-[71px] w-[167px] items-center rounded-full bg-[linear-gradient(90deg,#455cff_0%,#6bb8f2_55%,#aded05_100%)] pl-[27.5px] font-display text-[29.5px] font-bold whitespace-nowrap text-white [text-shadow:0_2px_6px_rgba(0,0,77,0.25)]">
         3 сек
       </span>
     ),

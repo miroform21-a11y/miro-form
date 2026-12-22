@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Service } from "@/data/services";
 import type { Locale } from "@/i18n/locale";
@@ -295,7 +296,12 @@ function ServiceCard({ service, locale, copy }: { service: Service; locale: Loca
       >
         <ArrowShot color={t.arrow.color} size={20} />
       </span>
-      <LeadOverlayButton preset={{ direction: service.id }} label={`${service.title} — ${copy.leadLabel}`} />
+      {isAi && locale === "uk" ? (
+        // Ukrainian site: the AI card opens the AI-assistant page instead of the lead popup
+        <Link href="/ai-asystent" aria-label={`${service.title} — сторінка AI-асистента`} className="absolute inset-0 z-10 rounded-[inherit] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime" />
+      ) : (
+        <LeadOverlayButton preset={{ direction: service.id }} label={`${service.title} — ${copy.leadLabel}`} />
+      )}
     </article>
   );
 }

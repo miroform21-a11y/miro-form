@@ -35,7 +35,7 @@ export function AiChanges() {
             <Image src="/images/ai/editor-canvas.svg" alt="Редактор асистента: оновлення ціни в базі знань" width={620} height={712} className="h-auto w-full" />
           </Reveal>
 
-          <Reveal delay={80} id="live-chat" className="scroll-mt-24 rounded-[32px] border border-white/8 bg-white/6 px-[11px] pt-[23px] pb-6 md:rounded-[37px] md:p-[45px] lg:rounded-[32px] lg:p-[39px]">
+          <Reveal delay={80} id="live-chat" className="scroll-mt-24 pt-[23px] md:rounded-[32px] md:border md:border-white/8 md:bg-white/6 md:rounded-[37px] md:p-[45px] lg:rounded-[32px] lg:p-[39px]">
             <p className="flex items-center gap-2.5 font-pixel text-[10px] text-lime max-md:px-2">
               <span className="size-2 rounded-full bg-lime shadow-[0_0_12px_#aeee05]" />
               ЖИВИЙ ПРИКЛАД
@@ -49,10 +49,10 @@ export function AiChanges() {
               <span className="md:hidden">Справжній асистент — відповідає наживо, як на сайтах клієнтів.</span>
               <span className="max-md:hidden">Це справжній асистент, а не картинка — він відповідає наживо, як на сайтах наших клієнтів.</span>
             </p>
-            <div className="mt-5 md:mt-7 lg:mt-6">
+            <div className="mt-5 max-md:-mx-5 md:mt-7 lg:mt-6">
               <LiveChat />
             </div>
-            <p className="mt-[18px] font-pixel text-[9px] text-white/40 max-md:px-2 md:mt-6 md:text-[10.5px] lg:mt-[22px] lg:text-[9px]">↑ ПИШІТЬ — ЦЕ ЖИВИЙ ЧАТ</p>
+            <p className="mt-[18px] font-pixel text-[9px] text-white/40 max-md:px-0 md:mt-6 md:text-[10.5px] lg:mt-[22px] lg:text-[9px]">↑ ПИШІТЬ — ЦЕ ЖИВИЙ ЧАТ</p>
           </Reveal>
         </div>
       </div>

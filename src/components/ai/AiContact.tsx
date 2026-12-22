@@ -185,7 +185,7 @@ export function AiContact() {
               </form>
             </Reveal>
             {/* 390: the esc key sits under the form, slightly tucked behind it */}
-            <Image src="/images/ai/contact-esc.png" alt="" aria-hidden="true" width={1981} height={794} className="pointer-events-none relative z-0 -mt-[34px] -ml-[11px] w-[355px] max-w-none md:hidden" />
+            <Image src="/images/ai/contact-esc.png" alt="" aria-hidden="true" width={1981} height={794} className="pointer-events-none relative z-0 -mt-[34px] -ml-[11px] w-[355px] max-w-none translate-y-[34px] md:hidden" />
           </div>
         </div>
       </div>
