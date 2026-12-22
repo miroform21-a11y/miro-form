@@ -8,13 +8,13 @@ import type { AiContent } from "../types";
 export const aiContent: Record<Locale, AiContent> = {
   uk: {
     currency: "грн / міс",
-    priceFrom: "від 990 грн / міс",
+    priceFrom: "від 399 грн / міс",
     plans: [
       {
         name: "Старт",
         chips: ["300 ЧАТІВ", "1 МОВА"],
         desc: "Невеликий сайт або лендінг",
-        price: "990",
+        price: "399",
         items: ["Заявки в Telegram", "Колір, аватар, ім'я під бренд", "Історія чатів за 30 днів", "Підтримка в Telegram"],
         featured: false,
       },
@@ -22,7 +22,7 @@ export const aiContent: Record<Locale, AiContent> = {
         name: "Бізнес",
         chips: ["1 000 ЧАТІВ", "3 МОВИ"],
         desc: "Магазин чи сервіс з потоком клієнтів",
-        price: "1 990",
+        price: "1 199",
         items: ["Усе з тарифу Старт", "Сам починає розмову", "Історія за рік і пошук", "Звіт щомісяця"],
         featured: true,
       },
@@ -30,7 +30,7 @@ export const aiContent: Record<Locale, AiContent> = {
         name: "Про",
         chips: ["3 000 ЧАТІВ", "3 САЙТИ"],
         desc: "Мережа, кілька сайтів або філій",
-        price: "3 490",
+        price: "2 199",
         items: ["Усе з тарифу Бізнес", "Заявки у вашу CRM", "Кілька сайтів в одному кабінеті", "Пріоритетна підтримка"],
         featured: false,
       },

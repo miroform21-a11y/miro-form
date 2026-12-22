@@ -8,7 +8,7 @@ export const revalidate = 600;
 export const metadata: Metadata = pageMetadata({
   title: "AI-асистент для сайту — відповідає клієнтам 24/7 — MIROFORM",
   description:
-    "AI-асистент MIROFORM відповідає клієнтам на сайті за 3 секунди, уточнює деталі й надсилає готові заявки в Telegram. Запуск за добу, від 990 грн/міс.",
+    "AI-асистент MIROFORM відповідає клієнтам на сайті за 3 секунди, уточнює деталі й надсилає готові заявки в Telegram. Запуск за добу, від 399 грн/міс.",
   path: "/ai-asystent",
 });
 

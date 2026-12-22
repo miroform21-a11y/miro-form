@@ -7,9 +7,9 @@ export type PlanId = "start" | "business" | "pro";
 export type ClientStatus = "trial" | "active" | "blocked";
 
 export const PLANS: Record<PlanId, { name: string; priceUah: number; chats: number }> = {
-  start: { name: "Старт", priceUah: 990, chats: 300 },
-  business: { name: "Бізнес", priceUah: 1990, chats: 1000 },
-  pro: { name: "Про", priceUah: 3490, chats: 3000 },
+  start: { name: "Старт", priceUah: 399, chats: 300 },
+  business: { name: "Бізнес", priceUah: 1199, chats: 1000 },
+  pro: { name: "Про", priceUah: 2199, chats: 3000 },
 };
 export const PLAN_IDS = Object.keys(PLANS) as PlanId[];
 
