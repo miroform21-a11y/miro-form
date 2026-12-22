@@ -99,6 +99,36 @@ export function AiHero({ locale = "uk" }: { locale?: Locale }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+  // the menu item of the section in view lights up (scroll spy); none above the first section
+  const [active, setActive] = useState(-1);
+  useEffect(() => {
+    let raf = 0;
+    const spy = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.4;
+      // the section that starts closest above the line (menu order differs from page order)
+      let cur = -1;
+      let best = -Infinity;
+      nav.forEach((l, i) => {
+        const el = document.querySelector(l.href);
+        const top = el ? el.getBoundingClientRect().top : Infinity;
+        if (top <= line && top > best) {
+          best = top;
+          cur = i;
+        }
+      });
+      setActive(cur);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(spy); };
+    spy();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [nav]);
   const [placeholder, setPlaceholder] = useState<string>(t.ask);
 
   // Figma mobile uses the shorter example question
@@ -161,7 +191,10 @@ export function AiHero({ locale = "uk" }: { locale?: Locale }) {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className={`block rounded-full px-[15px] py-[11px] font-body text-[13px] leading-[1.362] font-medium text-ink-2 transition-colors hover:bg-white ${i === 0 ? "bg-white" : ""}`}
+                  aria-current={i === active ? "true" : undefined}
+                  className={`block rounded-full px-[15px] py-[11px] font-body text-[13px] leading-[1.362] font-medium text-ink-2 transition-colors duration-300 ${
+                    scrolled ? "hover:bg-ink-2/6" : "hover:bg-white"
+                  } ${i === active ? (scrolled ? "bg-ink-2/8" : "bg-white") : ""}`}
                 >
                   {l.label}
                 </a>
