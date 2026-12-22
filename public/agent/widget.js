@@ -35,6 +35,8 @@
       busy: "\u0417\u0430\u0431\u0430\u0433\u0430\u0442\u043e \u043f\u043e\u0432\u0456\u0434\u043e\u043c\u043b\u0435\u043d\u044c. \u0421\u043f\u0440\u043e\u0431\u0443\u0439\u0442\u0435 \u0442\u0440\u043e\u0445\u0438 \u043f\u0456\u0437\u043d\u0456\u0448\u0435.",
       note: "AI \u043c\u043e\u0436\u0435 \u043f\u043e\u043c\u0438\u043b\u044f\u0442\u0438\u0441\u044f. \u0414\u0435\u0442\u0430\u043b\u0456 \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c \u043c\u0435\u043d\u0435\u0434\u0436\u0435\u0440.",
       reset: "\u041d\u043e\u0432\u0430 \u0440\u043e\u0437\u043c\u043e\u0432\u0430",
+      ask: "\u0421\u043f\u0438\u0442\u0430\u0442\u0438 AI",
+      askSub: "\u043e\u043d\u043b\u0430\u0439\u043d \u00b7 \u0432\u0456\u0434\u043f\u043e\u0432\u0456\u043c \u0437\u0430 3 \u0441",
     },
     en: {
       title: ds.title || "AI assistant",
@@ -49,6 +51,8 @@
       busy: "Too many messages. Please try again a bit later.",
       note: "AI can make mistakes. A manager will confirm the details.",
       reset: "New chat",
+      ask: "Ask AI",
+      askSub: "online \u00b7 replies in 3 s",
     },
   }[lang];
 
@@ -99,6 +103,24 @@
     }
     var avatar = (ui && ui.avatar) || "AI";
     var fg = ink(accent);
+    var theme = ui && ui.theme === "aurora" ? "aurora" : "classic";
+    var launcher = ui && (ui.launcher === "blob" || ui.launcher === "pill") ? ui.launcher : "classic";
+    var logo = ui && typeof ui.logo === "string" ? ui.logo : "";
+    if (logo && logo.charAt(0) === "/") logo = base + logo;
+    else if (logo && !/^(data:image\/|https:\/\/)/.test(logo)) logo = "";
+    var art = ui && ui.art === "logo" && logo ? "logo" : ui && (ui.art === "letters" || ui.art === "liquid") ? ui.art : "glow";
+    var q = function (s) { return String(s).replace(/'/g, "%27"); };
+    // inside of the blob: the glow with "AI" (default), a turning liquid-metal render, the logo, or the avatar letters
+    var blobInner = art === "glow" ? "<img class='fx' alt='' src='" + base + "/agent/glow.webp'><span class='ai'>AI</span>" :
+      art === "logo" ? "<img class='fx' alt='' src='" + q(logo) + "'>" :
+      art === "letters" ? "<span class='lt'>" + esc(avatar) + "</span>" :
+      "<img class='sp' alt='' src='" + base + "/agent/liquid.webp'>";
+    var blob = function (size) { return "<span class='blob' style='width:" + size + "px;height:" + size + "px'><span class='sh'>" + blobInner + "</span><span class='od'></span></span>"; };
+    var avHtml = logo ? "<div class='av im'><img alt='' src='" + q(logo) + "'></div>" : "<div class='av'>" + esc(avatar) + "</div>";
+    var classicIcon = "<svg viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z' fill='" + fg + "'/><circle cx='9' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='12' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='15' cy='9.5' r='1.3' fill='" + accent + "'/></svg><span class='dot'></span>";
+    var btnHtml = launcher === "pill" ? "<button class='btn pl' type='button' aria-label='" + esc(T.open) + "'>" + blob(44) + "<span class='pt'><b>" + esc(T.ask) + "</b><small>" + esc(T.askSub) + "</small></span></button>" :
+      launcher === "blob" ? "<button class='btn bl' type='button' aria-label='" + esc(T.open) + "'>" + blob(58) + "</button>" :
+      "<button class='btn' type='button' aria-label='" + esc(T.open) + "'>" + classicIcon + "</button>";
     var host = document.createElement("div");
     host.setAttribute("data-mf-agent", "");
     host.style.cssText = "position:fixed;z-index:2147483000;bottom:0;" + side + ":0;";
@@ -142,9 +164,40 @@
       ".tz button{position:absolute;top:6px;right:6px;width:24px;height:24px;border:0;background:transparent;font-size:16px;cursor:pointer;color:#888}" +
       ".nt{font:400 11px Inter,system-ui,sans-serif;color:rgba(255,255,255,.4);text-align:center;padding:0 14px 12px}" +
       "@media (max-width:520px){.panel{left:0;right:0;bottom:0;width:100%;height:100%;max-height:100dvh;border-radius:0;border:0}.btn{bottom:16px;" + side + ":16px;width:58px;height:58px}.panel.on~.btn{display:none}}" +
+      // launcher: blob (Figma 7.5) and the Ask-AI pill
+      ".btn.bl,.btn.pl{width:auto;height:auto;border-radius:99px;background:transparent;box-shadow:none;padding:0}" +
+      ".btn.pl{gap:12px;padding:7px 20px 7px 7px;background:#0a0a0a;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 40px rgba(0,0,0,.45)}" +
+      ".btn.bl .blob{filter:drop-shadow(0 10px 22px rgba(0,0,0,.45))}" +
+      ".pt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left}" +
+      ".pt b{font:500 14.5px/1.1 'Unbounded','Inter',system-ui,sans-serif;letter-spacing:-.01em;white-space:nowrap}" +
+      ".pt small{font:400 11px/1.2 Inter,system-ui,sans-serif;opacity:.55;white-space:nowrap}" +
+      ".blob{position:relative;display:block;flex:none}" +
+      ".sh{position:absolute;inset:0;overflow:hidden;background:#0a0a0a;border-radius:50% 34% 50% 34%}" +
+      ".sh::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px " + accent + "}" +
+      ".sh img{position:absolute;display:block}" +
+      ".sh img.sp{left:-25%;top:-25%;width:150%;height:150%;object-fit:cover;animation:spin 14s linear infinite}" +
+      ".sh img.fx{left:0;top:0;width:100%;height:100%;object-fit:cover}" +
+      ".sh .ai{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 13px/1 'Unbounded',system-ui,sans-serif;letter-spacing:-.02em;text-shadow:0 1px 6px rgba(0,0,0,.5)}" +
+      ".btn.bl .sh .ai{font-size:17px}" +
+      ".sh .lt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:" + accent + ";color:" + fg + ";font:700 15px 'Unbounded',system-ui,sans-serif}" +
+      ".od{position:absolute;top:-1px;right:-1px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px #0a0a0a,0 2px 6px rgba(0,0,0,.35)}" +
+      ".od::after{content:'';position:absolute;inset:3.5px;border-radius:50%;background:" + accent + "}" +
+      ".od::before{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8);animation:ping 2.4s ease-out infinite}" +
+      "@keyframes spin{to{transform:rotate(360deg)}}" +
+      "@keyframes ping{0%{transform:scale(.7);opacity:.9}80%,100%{transform:scale(1.5);opacity:0}}" +
+      ".av.im{background:#0a0a0a;overflow:hidden}.av.im img{width:100%;height:100%;object-fit:cover;display:block}" +
+      "@media (prefers-reduced-motion:reduce){.sh img.sp,.od::before{animation:none}}" +
+      (theme === "aurora" ?
+        // window D: blue-lime glow
+        ".panel{background:radial-gradient(260px 220px at 92% -4%,rgba(47,107,255,.62),transparent 70%),radial-gradient(240px 200px at -8% 92%,rgba(174,238,5,.26),transparent 70%),radial-gradient(220px 180px at 108% 62%,rgba(122,60,255,.32),transparent 70%),#07080C;border-color:rgba(255,255,255,.1)}" +
+        ".hd,.f{border-color:rgba(255,255,255,.08)}" +
+        ".m.a{background:rgba(255,255,255,.09);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}" +
+        ".m.u{background:#fff;color:#0a0a0a}" +
+        ".chip{border:0;background:rgba(255,255,255,.08)}.chip:hover{background:rgba(255,255,255,.14);color:#fff}" +
+        ".in{background:rgba(255,255,255,.08)}.x,.rs{background:rgba(255,255,255,.1)}" : "") +
       "</style>" +
       "<div class='panel' role='dialog' aria-label='" + esc(T.title) + "'>" +
-      "<div class='hd'><div class='av'>" + esc(avatar) + "</div><div><div class='tt'>" + esc(T.title) + "</div><div class='st'>\u25cf " + esc(T.status) + "</div></div>" +
+      "<div class='hd'>" + avHtml + "<div><div class='tt'>" + esc(T.title) + "</div><div class='st'>\u25cf " + esc(T.status) + "</div></div>" +
       "<button class='rs' type='button' title='" + esc(T.reset) + "' aria-label='" + esc(T.reset) + "'><svg width='16' height='16' viewBox='0 0 16 16' fill='none'><path d='M13 8a5 5 0 1 1-1.5-3.6M13 2.5v2.8h-2.8' stroke='#fff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg></button>" +
       "<button class='x' type='button' aria-label='" + esc(T.close) + "'>\u00d7</button></div>" +
       "<div class='log' aria-live='polite'></div>" +
@@ -153,7 +206,7 @@
       "<button class='sb' type='submit' aria-label='" + esc(T.send) + "'><svg width='18' height='18' viewBox='0 0 18 18' fill='none'><path d='M9 15V3M4 8l5-5 5 5' stroke='" + fg + "' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg></button></form>" +
       "<div class='nt'>" + esc(T.note) + "</div>" +
       "</div>" +
-      "<button class='btn' type='button' aria-label='" + esc(T.open) + "'><svg viewBox='0 0 24 24' fill='none'><path d='M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z' fill='" + fg + "'/><circle cx='9' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='12' cy='9.5' r='1.3' fill='" + accent + "'/><circle cx='15' cy='9.5' r='1.3' fill='" + accent + "'/></svg><span class='dot'></span></button>";
+      btnHtml;
 
     var $ = function (s) { return root.querySelector(s); };
     var panel = $(".panel"), btn = $(".btn"), log = $(".log"), chips = $(".chips"), form = $(".f"), input = $(".in"), sendBtn = $(".sb");
@@ -198,7 +251,8 @@
     function toggle(on) {
       if (teaser) { teaser.remove(); teaser = null; }
       panel.classList.toggle("on", on);
-      btn.querySelector(".dot").style.display = "none";
+      var nd = btn.querySelector(".dot");
+      if (nd) nd.style.display = "none";
       if (on) { draw(); setTimeout(function () { if (window.innerWidth > 520) input.focus(); }, 50); }
       if (typeof shade === "function") shade();
     }

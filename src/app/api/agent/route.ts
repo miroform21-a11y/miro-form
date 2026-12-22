@@ -196,7 +196,7 @@ export async function GET(request: Request) {
   const c = site?.config;
   const ui =
     enabled && c
-      ? { title: c.assistantName, color: c.color, avatar: c.avatar, greeting: c.greeting, chips: c.chips, position: c.position, autoOpenSec: c.autoOpenSec }
+      ? { title: c.assistantName, color: c.color, avatar: c.avatar, greeting: c.greeting, chips: c.chips, position: c.position, autoOpenSec: c.autoOpenSec, theme: c.theme, launcher: c.launcher, art: c.art, logo: c.logo }
       : undefined;
   return json(200, { enabled, ui }, cors(site, request.headers.get("origin")));
 }

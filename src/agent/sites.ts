@@ -43,13 +43,19 @@ const MIROFORM_RULES = [
 
 export const MIROFORM_CONFIG: AgentConfig = {
   ...DEFAULT_CONFIG,
-  assistantName: "MIROFORM · AI-асистент",
+  assistantName: "MIROFORM AI",
   avatar: "M",
   greeting: {
     uk: "Привіт! Я AI-асистент MIROFORM. Підкажу про послуги, терміни та вартість — або передам ваш запит менеджеру.",
     en: "Hi! I'm the MIROFORM AI assistant. Ask me about services, timelines and pricing — or I'll pass your request to a manager.",
   },
   chips: { uk: ["Скільки коштує сайт?", "Які терміни?", "Хочу обговорити проєкт"], en: ["How much is a website?", "How long does it take?", "I want to discuss a project"] },
+  // our own site: window D «Синьо-лаймове сяйво», «Спитати AI» pill with the still glow blob and «AI» (Figma 7.5);
+  // the logo is the chat header avatar
+  theme: "aurora",
+  launcher: "pill",
+  art: "glow",
+  logo: "/agent/miroform-logo.webp",
 };
 
 const builtInMiroform: AgentSite = {

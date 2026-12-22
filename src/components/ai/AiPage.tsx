@@ -16,8 +16,6 @@ import { AiFooter } from "./AiFooter";
 export function AiPage({ locale, content }: { locale: Locale; content: AiContent }) {
   return (
     <div className="overflow-x-clip bg-white text-ink-2">
-      {/* this page has its own inline live chat: hide the site-wide floating agent widget here */}
-      <style>{`[data-mf-agent]{display:none!important}`}</style>
       <main>
         <AiHero locale={locale} />
         <AiProblem locale={locale} content={content} />

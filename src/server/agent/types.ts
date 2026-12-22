@@ -1,6 +1,39 @@
 import type { ClientStatus, PlanId } from "@/agent/plans";
 
 export type Tone = "friendly" | "business" | "fun";
+/** Chat window style: classic dark, or the blue-lime glow (Figma variant D) */
+export type Theme = "classic" | "aurora";
+/** Launcher: round icon button, «living» blob, or blob + «Ask AI» pill */
+export type Launcher = "classic" | "blob" | "pill";
+/** What sits inside the button: a glossy black ball with twinkling stars, a slowly turning liquid-metal render, the client's logo, or the avatar letters */
+export type Art = "glow" | "liquid" | "logo" | "letters";
+
+export const THEMES: { id: Theme; label: string }[] = [
+  { id: "classic", label: "Класичне темне" },
+  { id: "aurora", label: "Синьо-лаймове сяйво" },
+];
+export const LAUNCHERS: { id: Launcher; label: string }[] = [
+  { id: "pill", label: "З текстом «Спитати AI»" },
+  { id: "blob", label: "Тільки блоб" },
+  { id: "classic", label: "Кругла іконка" },
+];
+export const ARTS: { id: Art; label: string }[] = [
+  { id: "glow", label: "Сяйво з написом AI" },
+  { id: "liquid", label: "Рідкий метал" },
+  { id: "logo", label: "Ваш логотип" },
+  { id: "letters", label: "Літери аватара" },
+];
+/** A logo is a small data URL made in the browser (≤ ~60 KB), an https URL, or a path on our own site */
+export const LOGO_MAX = 80_000;
+export function cleanLogo(v: unknown): string {
+  if (typeof v !== "string") return "";
+  const s = v.trim();
+  if (s.length > LOGO_MAX) return "";
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(s)) return s;
+  if (/^https:\/\/[^\s"'<>]{4,490}$/.test(s)) return s;
+  if (/^\/agent\/[a-z0-9-]+\.(webp|png|jpg)$/.test(s)) return s;
+  return "";
+}
 
 /** What the client's assistant looks like and knows. Editable in the HQ and in the client cabinet. */
 export type AgentConfig = {
@@ -20,6 +53,11 @@ export type AgentConfig = {
   position: "right" | "left";
   /** Seconds before the greeting pops up by itself; 0 = never */
   autoOpenSec: number;
+  theme: Theme;
+  launcher: Launcher;
+  art: Art;
+  /** Logo for the button and the chat header ("" = none) */
+  logo: string;
 };
 
 export type Owner = { name: string; phone: string; email: string; telegram: string };
@@ -90,6 +128,10 @@ export const DEFAULT_CONFIG: AgentConfig = {
   rules: "",
   position: "right",
   autoOpenSec: 0,
+  theme: "classic",
+  launcher: "pill",
+  art: "glow",
+  logo: "",
 };
 
 const str = (v: unknown, max: number, fallback = "") => (typeof v === "string" ? v.slice(0, max) : fallback);
@@ -113,6 +155,10 @@ export function normalizeConfig(v: unknown): AgentConfig {
     rules: str(o.rules, 4000),
     position: o.position === "left" ? "left" : "right",
     autoOpenSec: Math.max(0, Math.min(120, Math.round(Number(o.autoOpenSec) || 0))),
+    theme: o.theme === "aurora" ? "aurora" : "classic",
+    launcher: o.launcher === "blob" || o.launcher === "classic" ? o.launcher : "pill",
+    art: o.art === "logo" || o.art === "letters" || o.art === "liquid" ? o.art : "glow",
+    logo: cleanLogo(o.logo),
   };
 }
 

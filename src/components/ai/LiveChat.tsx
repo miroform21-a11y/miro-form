@@ -54,6 +54,10 @@ const L = {
   },
 } as const;
 
+/** Window D «Синьо-лаймове сяйво» (Figma 540:171), the same look as the floating widget on our site */
+const AURORA =
+  "radial-gradient(420px 320px at 92% -6%,rgba(47,107,255,.62),transparent 70%),radial-gradient(380px 300px at -8% 96%,rgba(174,238,5,.24),transparent 70%),radial-gradient(340px 260px at 108% 64%,rgba(122,60,255,.32),transparent 70%),#07080C";
+
 /** Renders **bold** and line breaks of a (possibly still streaming) answer. */
 function rich(text: string): ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -167,7 +171,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
   const chips = t.chips.filter((c) => !used.includes(c));
 
   return (
-    <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] border border-white/10 bg-[#0a0a0a] md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]">
+    <div className="flex h-[548px] flex-col overflow-hidden rounded-[28px] border border-white/10 md:h-[512px] md:rounded-[28px] lg:h-[440px] lg:rounded-[24px]" style={{ background: AURORA }}>
       <div className="flex h-[68px] shrink-0 items-center gap-3 border-b border-white/8 px-[19px] md:h-[79px] md:px-[22px]">
         <Image src="/images/ai/ig-avatar.png" alt="" width={72} height={72} className="size-9 shrink-0 rounded-full object-cover md:size-[42px] lg:size-9" />
         <span className="flex min-w-0 flex-col gap-1">
@@ -185,7 +189,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
       <div ref={logRef} className="flex flex-1 flex-col gap-2.5 overflow-y-auto px-[13px] py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:w-0 md:px-[22px] lg:px-[19px]" aria-live="polite">
         {all.map((t, i) =>
           t.role === "assistant" && !t.content ? (
-            <span key={i} className="flex w-fit gap-1 rounded-[18px] bg-white/8 px-4 py-[15px]" aria-label={typingLabel}>
+            <span key={i} className="flex w-fit gap-1 rounded-[18px] rounded-bl-md bg-white/9 px-4 py-[15px] backdrop-blur-md" aria-label={typingLabel}>
               {[0, 1, 2].map((d) => (
                 <i key={d} className="size-1.5 animate-pulse rounded-full bg-white/60" style={{ animationDelay: `${d * 0.18}s` }} />
               ))}
@@ -194,7 +198,7 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
             <p
               key={i}
               className={`w-fit max-w-[82%] rounded-[18px] px-4 py-3 font-body text-[14px] leading-[1.45] md:max-w-[420px] md:text-[16.3px] lg:max-w-[362px] lg:text-[14px] [&_b]:font-bold ${
-                t.role === "user" ? "ml-auto bg-lime text-ink-2" : "bg-white/8 text-white"
+                t.role === "user" ? "ml-auto rounded-br-md bg-white text-ink-2" : "rounded-bl-md bg-white/9 text-white backdrop-blur-md"
               }`}
             >
               {rich(t.content)}
@@ -220,14 +224,14 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
                 setUsed((u) => [...u, c]);
                 void ask(c);
               }}
-              className="shrink-0 rounded-full border border-lime/50 px-3 py-2 font-body text-[12px] whitespace-nowrap text-lime md:text-[14px] lg:text-[12px] transition-colors hover:bg-lime/10 disabled:opacity-50"
+              className="shrink-0 rounded-full bg-white/8 px-3 py-2 font-body text-[12px] whitespace-nowrap text-white md:text-[14px] lg:text-[12px] transition-colors hover:bg-white/14 disabled:opacity-50"
             >
               {c}
             </button>
           ))}
         </div>
         )}
-        <form onSubmit={submit} className="flex h-12 items-center md:h-14 lg:h-12 gap-2 rounded-full border border-white/12 bg-white/6 pr-1.5 pl-5">
+        <form onSubmit={submit} className="flex h-12 items-center md:h-14 lg:h-12 gap-2 rounded-full border border-white/8 bg-white/8 pr-1.5 pl-5">
           <label htmlFor="ai-live-input" className="sr-only">
             {t.label}
           </label>
