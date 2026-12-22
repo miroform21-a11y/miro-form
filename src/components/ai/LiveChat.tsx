@@ -3,6 +3,16 @@
 import Image from "next/image";
 import { Fragment, useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ASK_EVENT } from "./parts";
+
+/** RFC 4122 v4 id; crypto.randomUUID needs a secure context, so plain http on a LAN gets the same from getRandomValues */
+const newConversationId = () => {
+  if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
+  const b = crypto.getRandomValues(new Uint8Array(16));
+  b[6] = (b[6] & 15) | 64;
+  b[8] = (b[8] & 63) | 128;
+  const h = [...b].map((x) => x.toString(16).padStart(2, "0")).join("");
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-${h.slice(12, 16)}-${h.slice(16, 20)}-${h.slice(20)}`;
+};
 import type { Locale } from "@/i18n/locale";
 
 type Turn = { role: "user" | "assistant"; content: string; at?: string };
@@ -78,6 +88,8 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const busyRef = useRef(false);
+  // one conversation per page visit, so the owner sees it as one chat in the cabinet
+  const convRef = useRef("");
   const turnsRef = useRef(turns);
   turnsRef.current = turns;
 
@@ -109,7 +121,12 @@ export function LiveChat({ locale = "uk" }: { locale?: Locale }) {
       const res = await fetch("/api/agent?site=miroform", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lang: locale, messages: history.slice(-20).map(({ role, content }) => ({ role, content })) }),
+        body: JSON.stringify({
+          lang: locale,
+          conversation: (convRef.current ||= newConversationId()),
+          page: location.href,
+          messages: history.slice(-20).map(({ role, content }) => ({ role, content })),
+        }),
       });
       if (!res.ok || !res.body) throw new Error(String(res.status));
       const reader = res.body.getReader();

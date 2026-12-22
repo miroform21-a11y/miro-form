@@ -92,6 +92,13 @@ function Sidebar({ onNavigate }: { onNavigate: () => void }) {
       >
         Обзор и данные
       </Link>
+      <Link
+        href="/admin/agent"
+        onClick={onNavigate}
+        className="flex items-center gap-2 rounded-lg border border-lime/30 bg-lime/[0.07] px-3 py-2 text-[13.5px] text-lime transition-colors hover:bg-lime/15 pointer-coarse:py-3"
+      >
+        AI-ассистент: клиенты и доход <span className="ml-auto">→</span>
+      </Link>
       {groupedSections().map((g) => (
         <div key={g.group} className="flex flex-col gap-0.5">
           <p className="px-3 pb-1 text-[11px] font-semibold tracking-[0.08em] text-white/35 uppercase">{g.group}</p>

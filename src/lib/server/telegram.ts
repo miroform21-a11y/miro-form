@@ -24,10 +24,13 @@ function split(message: string): string[] {
 
 export const telegramConfigured = () => Boolean(process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID);
 
-/** Sends plain text (no parse_mode, so user input can't inject markup). Returns false on any failure. */
-export async function sendToTelegram(message: string): Promise<boolean> {
+/**
+ * Sends plain text (no parse_mode, so user input can't inject markup). Returns false on any failure.
+ * `toChat` = another chat of the same bot (an AI-assistant client's own group); default TELEGRAM_CHAT_ID.
+ */
+export async function sendToTelegram(message: string, toChat?: string | null): Promise<boolean> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
+  const chatId = toChat || process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) {
     console.error("[telegram] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID are not configured");
     return false;
