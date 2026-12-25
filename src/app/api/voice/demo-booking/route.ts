@@ -14,7 +14,7 @@ const clip = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/
 
 export async function POST(request: Request) {
   if (!(await withinRateLimit("voice-demo", clientKey(request), 30, 3600))) return Response.json({ ok: false }, { status: 429 });
-  const body = await readJson(request, 4000);
+  const body = await readJson(request, 4000).catch(() => null);
   if (!body || typeof body !== "object") return Response.json({ ok: false }, { status: 400 });
   const b = body as Record<string, unknown>;
   const business = BUSINESS[clip(b.business, 10)] ?? "Демо";
