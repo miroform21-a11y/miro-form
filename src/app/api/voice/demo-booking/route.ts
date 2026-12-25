@@ -8,7 +8,7 @@ import { sendToTelegram } from "@/lib/server/telegram";
  * no calendar, rate-limited, plain text.
  */
 
-const BUSINESS: Record<string, string> = { sto: "Автосервіс «Мотор»", dent: "Стоматологія «Дент Плюс»" };
+const BUSINESS: Record<string, string> = { sto: "Автосервіс «Мотор»", salon: "Салон краси «Лумі»", dent: "Стоматологія «Дент Плюс»" };
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -30,6 +30,8 @@ export async function POST(request: Request) {
     `Коли: ${when}`,
     clip(b.phone, 40) && `Телефон: ${clip(b.phone, 40)}`,
     clip(b.car, 80) && `Авто: ${clip(b.car, 80)}`,
+    clip(b.master, 80) && `Майстер: ${clip(b.master, 80)}`,
+    clip(b.price, 40) && `Вартість: ${clip(b.price, 40)}`,
     clip(b.note, 300) && `Коментар: ${clip(b.note, 300)}`,
   ].filter(Boolean);
   const sent = await sendToTelegram(lines.join("\n"));
