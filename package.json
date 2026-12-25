@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.23.0",
+    "@elevenlabs/react": "1.26.8",
     "@supabase/supabase-js": "^2.117.3",
     "lenis": "^1.3.26",
     "next": "^16.4.6",
