@@ -3,12 +3,12 @@ import { withinRateLimit } from "@/lib/server/limits";
 import { sendToTelegram } from "@/lib/server/telegram";
 
 /**
- * Voice-assistant demo (ElevenLabs agents «Мотор» / «Дент Плюс»): the agent calls this tool when it books
+ * Voice-assistant demo (ElevenLabs agents «АвтоДім» / «Лумі»): the agent calls this tool when it books
  * the caller, and the booking arrives in our Telegram — so a demo call ends like a real one. Demo only:
  * no calendar, rate-limited, plain text.
  */
 
-const BUSINESS: Record<string, string> = { sto: "Автосервіс «Мотор»", salon: "Салон краси «Лумі»", dent: "Стоматологія «Дент Плюс»" };
+const BUSINESS: Record<string, string> = { sto: "Автосервіс «АвтоДім»", salon: "Салон краси «Лумі»", dent: "Стоматологія «Дент Плюс»" };
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
