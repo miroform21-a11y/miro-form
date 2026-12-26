@@ -6,7 +6,7 @@ import { SectionTag } from "@/components/ui/SectionTag";
 import { Pinned } from "@/components/ui/Pinned";
 import { Parallax } from "@/components/ai/motion";
 import { social } from "@/components/ai/social";
-import { NAV, Pill, PhoneIcon, HangUpIcon } from "./parts";
+import { NAV, Pill, PhoneIcon } from "./parts";
 import { callHint, useDemoCall } from "./call";
 
 const CHIPS = ["Запис на час", "Ціни", "Вільні вікна", "24/7", "Українською"];
@@ -73,7 +73,7 @@ export function VHero() {
       <Parallax speed={0.1} className="absolute top-[96px] left-[-44px] z-0 w-[104px] md:top-[330px] md:left-[-34px] md:w-[150px] lg:top-[480px] lg:left-[calc(50%-640px)] lg:w-[210px]">
         <Image src="/images/ai/asterisk.png" alt="" width={559} height={679} priority className="float w-full select-none" />
       </Parallax>
-      <Image src="/images/ai/glass-star.png" alt="" aria-hidden="true" width={740} height={741} priority className="pointer-events-none absolute top-[62px] left-[calc(50%+142px)] z-0 w-[60px] select-none md:hidden" />
+      <Image src="/images/ai/glass-star.png" alt="" aria-hidden="true" width={740} height={741} priority className="float pointer-events-none absolute top-[104px] left-[calc(100%-88px)] z-0 w-[140px] select-none [animation-delay:-3s] md:hidden" />
       <Parallax speed={0.16} className="absolute z-0 max-md:hidden md:top-[60px] md:left-[calc(50%+250px)] md:w-[160px] lg:top-[293px] lg:left-[calc(50%+400px)] lg:w-[300px]">
         <Image src="/images/ai/glass-star.png" alt="" width={740} height={741} priority className="float w-full select-none [animation-delay:-3s]" />
       </Parallax>
@@ -195,7 +195,7 @@ export function VHero() {
           Бере трубку замість вас 24/7: відповідає клієнтам живим голосом, називає ціни й вільні вікна, записує в календар і одразу надсилає запис вам.
         </p>
 
-        {/* call bar: starts the live demo call with the «АвтоДім» assistant */}
+        {/* call bar: leads to the demo-call block (#demo), where the live call starts */}
         <div className="mt-6 flex h-[68px] w-full max-w-[350px] items-center gap-3 rounded-[34px] border border-white/10 bg-[#141414]/90 py-2 pr-2 pl-5 text-left shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur md:mt-[35px] md:h-[84px] md:max-w-[680px] md:gap-[18px] md:rounded-[42px] md:py-3 md:pr-3 md:pl-[17px] lg:mt-[38px] lg:max-w-[760px]">
           <span aria-hidden="true" className={`relative grid size-10 shrink-0 place-items-center rounded-full bg-lime text-ink-2 max-md:hidden md:size-12 ${live ? "call-pulse" : ""}`}>
             <PhoneIcon size={20} />
@@ -208,17 +208,16 @@ export function VHero() {
               </>
             )}
           </p>
-          <Pill onClick={call.toggle} variant={live ? "dark" : "lime"} className={`max-md:hidden ${live ? "!bg-white !text-ink-2" : ""}`}>
-            {live ? "Завершити" : "Подзвонити"}
+          <Pill href="#demo" className="max-md:hidden">
+            Подзвонити
           </Pill>
-          <button
-            type="button"
-            onClick={call.toggle}
-            aria-label={live ? "Завершити дзвінок" : "Подзвонити демо-асистенту"}
-            className={`grid size-12 shrink-0 place-items-center rounded-full transition-transform hover:scale-105 md:hidden ${live ? "bg-[#ff5c39] text-white" : "bg-lime text-ink-2"}`}
+          <a
+            href="#demo"
+            aria-label="Подзвонити демо-асистенту"
+            className="grid size-12 shrink-0 place-items-center rounded-full bg-lime text-ink-2 transition-transform hover:scale-105 md:hidden"
           >
-            {live ? <HangUpIcon size={22} /> : <PhoneIcon size={20} />}
-          </button>
+            <PhoneIcon size={20} />
+          </a>
         </div>
 
         <ul className="mt-[14px] flex max-w-[330px] flex-wrap justify-center gap-x-2.5 gap-y-2 md:mt-5 md:max-w-none" aria-label="Що вміє асистент">
