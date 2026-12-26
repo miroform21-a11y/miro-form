@@ -112,7 +112,7 @@ export function Footer({ locale = "uk", content = siteContent[locale].footer }: 
             <ul className="mt-4 flex flex-col gap-[13px] leading-body">
               {t.services.map((s) => (
                 <li key={s}>
-                  <a href={s === "AI-асистенти" ? routes.uk.ai : s === "AI assistants" ? routes.en.ai : t.servicesHref} className={linkClass}>
+                  <a href={s === "AI-асистенти" ? routes.uk.ai : s === "AI assistants" ? routes.en.ai : s === "Голосовий асистент" ? routes.uk.voice : t.servicesHref} className={linkClass}>
                     {s}
                   </a>
                 </li>

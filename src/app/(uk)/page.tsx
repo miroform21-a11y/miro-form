@@ -11,6 +11,7 @@ import { Faq } from "@/components/sections/Faq";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 import { LeadModal } from "@/components/sections/LeadModal";
+import { CrossPromo } from "@/components/ui/CrossPromo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { faqJsonLd, offerCatalogJsonLd, pageMetadata } from "@/lib/seo";
 import { getPricesHidden, getSiteContent } from "@/server/cms/published";
@@ -43,6 +44,7 @@ export default async function Home() {
       </main>
       <Footer locale="uk" content={c.footer} />
       <LeadModal locale="uk" content={c.forms} />
+      <CrossPromo target="voice" />
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [faqJsonLd(c.faq.items), offerCatalogJsonLd("uk", hidePrices ? [] : c.pricing.plans)] }} />
     </>
   );

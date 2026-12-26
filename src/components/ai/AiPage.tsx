@@ -11,6 +11,7 @@ import { AiPricing } from "./AiPricing";
 import { AiFaq } from "./AiFaq";
 import { AiContact } from "./AiContact";
 import { AiFooter } from "./AiFooter";
+import { CrossPromo } from "@/components/ui/CrossPromo";
 
 /** The AI-assistant product page in one language (/ai-asystent, /en/ai-assistant); `content` is the published «AI-асистент» section. */
 export function AiPage({ locale, content }: { locale: Locale; content: AiContent }) {
@@ -29,6 +30,7 @@ export function AiPage({ locale, content }: { locale: Locale; content: AiContent
         <AiContact locale={locale} content={content} />
       </main>
       <AiFooter locale={locale} />
+      {locale === "uk" && <CrossPromo target="voice-from-chat" />}
     </div>
   );
 }
