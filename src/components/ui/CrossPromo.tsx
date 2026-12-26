@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Cross-promo popup (Figma 660:306, v3 cards 667:306 / 667:365 / 667:424).
+ * Cross-promo popup (Figma 687:306, v4 dark cards 687:316 / 687:385 / 687:454).
  * Opens once per session when the visitor reaches the FAQ block (#faq).
  * «Не цікаво» hides it for 30 days, ✕ / Esc / backdrop — for this session.
  */
@@ -13,10 +13,9 @@ type Target = "voice" | "voice-from-chat" | "chat";
 const VOICE_URL = "/holosovyi-asystent";
 const CHAT_URL = "/ai-asystent";
 
-const CONTENT: Record<Target, { href: string; tag: string; title: [string, string]; text: string; kicker: string; stat: string; statNote: [string, string]; art: string; widget: "call" | "chat" }> = {
+const CONTENT: Record<Target, { href: string; title: [string, string]; text: string; kicker: string; stat: string; statNote: [string, string]; art: string; widget: "call" | "chat" }> = {
   voice: {
     href: VOICE_URL,
-    tag: "Нове · голосовий асистент",
     title: ["Бере трубку,", "поки ви зайняті"],
     text: "AI-адміністратор відповідає на дзвінки, записує клієнтів і одразу надсилає запис вам.",
     kicker: "На лінії",
@@ -27,7 +26,6 @@ const CONTENT: Record<Target, { href: string; tag: string; title: [string, strin
   },
   "voice-from-chat": {
     href: VOICE_URL,
-    tag: "Ще один канал",
     title: ["А якщо клієнт", "дзвонить?"],
     text: "Той самий асистент — тепер і на телефоні. Відповідає голосом і записує клієнтів навіть уночі.",
     kicker: "Пропущених дзвінків",
@@ -38,8 +36,7 @@ const CONTENT: Record<Target, { href: string; tag: string; title: [string, strin
   },
   chat: {
     href: CHAT_URL,
-    tag: "Для вашого сайту",
-    title: ["Асистент і в чаті", "на сайті"],
+    title: ["Чат-асистент", "для сайту"],
     text: "Відповідає відвідувачам, підбирає послугу й передає заявку вам у Telegram.",
     kicker: "Відповідь на сайті",
     stat: "3 сек",
@@ -170,26 +167,33 @@ export function CrossPromo({ target }: { target: Target }) {
       aria-labelledby="mf-promo-title"
       data-lenis-prevent
     >
-      <button type="button" aria-label="Закрити" tabIndex={-1} onClick={() => close()} className="absolute inset-0 cursor-default bg-black/55 backdrop-blur-[6px]" />
+      <button type="button" aria-label="Закрити" tabIndex={-1} onClick={() => close()} className="absolute inset-0 cursor-default bg-[#050508]/72 backdrop-blur-[14px]" />
       <div
-        className={`relative w-full max-w-[960px] rounded-[28px] bg-white p-2 text-[#0a0a0a] shadow-[0_40px_100px_rgba(0,0,0,0.35)] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid md:grid-cols-[1fr_420px] md:rounded-[32px] md:p-4 ${
-          open ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-[0.98] opacity-0"
+        className={`relative w-full max-w-[960px] rounded-[28px] bg-[linear-gradient(150deg,#161618,#09090a)] p-2 text-white shadow-[0_40px_90px_rgba(0,0,0,0.7),0_0_60px_rgba(174,238,5,0.10)] ring-1 ring-white/9 ring-inset transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] md:grid md:grid-cols-[1fr_420px] md:rounded-[32px] md:p-4 ${
+          open ? "translate-y-0 scale-100 opacity-100" : "translate-y-6 scale-[0.96] opacity-0"
         }`}
       >
+        {/* violet glow + lime top highlight, clipped to the card */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit]">
+          <div className="absolute -top-[300px] -left-[260px] h-[460px] w-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(115,92,255,0.22),transparent)] blur-[40px]" />
+          <div
+            className={`absolute top-0 left-[8%] h-px w-[60%] bg-[linear-gradient(90deg,transparent,rgba(174,238,5,0.8),transparent)] transition-[transform,opacity] delay-200 duration-[1200ms] ease-out ${open ? "translate-x-0 opacity-100" : "-translate-x-1/3 opacity-0"}`}
+          />
+        </div>
         <Image src={c.art} alt="" aria-hidden="true" width={400} height={400} className="pointer-events-none absolute -top-[54px] -right-[10px] w-[110px] select-none md:-top-[86px] md:-right-[16px] md:w-[200px]" />
 
         {/* text */}
         <div className="order-2 px-4 pt-6 pb-4 md:order-1 md:px-11 md:pt-[86px] md:pb-[70px]">
-          <span className="inline-flex items-center gap-2.5 rounded-full border border-[#0a0a0a] px-4 py-[11px] font-pixel text-[9px] leading-none uppercase md:text-[10px]">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#aeee05] ring-1 ring-[#0a0a0a]" />
-            {c.tag}
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-white/18 bg-white/4 px-4 py-[11px] font-pixel text-[9px] leading-none text-white uppercase md:text-[10px]">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#aeee05] shadow-[0_0_8px_rgba(174,238,5,0.8)]" />
+            MIROFORM AI
           </span>
           <h2 id="mf-promo-title" className="mt-5 font-display text-[28px] leading-[1.06] font-medium tracking-[-0.04em] md:mt-[26px] md:text-[42px]">
             {c.title[0]}
             <br />
             {c.title[1]}
           </h2>
-          <p className="mt-3 max-w-[400px] font-body text-[15px] leading-[1.55] text-[#0a0a0a]/60 md:mt-[18px] md:text-[16px]">{c.text}</p>
+          <p className="mt-3 max-w-[400px] font-body text-[15px] leading-[1.55] text-white/60 md:mt-[18px] md:text-[16px]">{c.text}</p>
           <div className="mt-6 flex gap-2.5 md:mt-9">
             <a
               ref={goRef}
@@ -199,10 +203,10 @@ export function CrossPromo({ target }: { target: Target }) {
                   localStorage.setItem(SNOOZE_KEY(target), String(Date.now() + SNOOZE_MS));
                 } catch {}
               }}
-              className="group/pill inline-flex h-[58px] flex-1 items-center justify-between gap-3 rounded-full bg-[#aeee05] pr-2 pl-[22px] whitespace-nowrap md:gap-5 md:pl-[26px] font-display text-[15px] font-medium transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(174,238,5,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8cc700] md:flex-none"
+              className="group/pill inline-flex h-[54px] flex-1 items-center justify-between gap-3 rounded-full bg-[#aeee05] text-[#0a0a0a] shadow-[0_10px_30px_-6px_rgba(174,238,5,0.35)] pr-[5px] pl-[20px] whitespace-nowrap md:gap-4 md:pl-[22px] font-display text-[15px] font-medium transition-[translate,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_-10px_rgba(174,238,5,0.7)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8cc700] md:flex-none"
             >
               Перейти
-              <span className="grid size-11 place-items-center rounded-full bg-[#0a0a0a] transition-transform duration-300 group-hover/pill:rotate-45">
+              <span className="grid size-[44px] place-items-center rounded-full bg-[#0a0a0a] transition-transform duration-300 group-hover/pill:rotate-45">
                 <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
                   <path d="M6.41667 15.5833L15.5833 6.41667M15.5833 13.75V6.41667H8.25" stroke="#AEEE05" strokeWidth="2.01667" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
@@ -211,7 +215,7 @@ export function CrossPromo({ target }: { target: Target }) {
             <button
               type="button"
               onClick={() => close(true)}
-              className="h-[58px] shrink-0 rounded-full border border-[#0a0a0a]/15 px-5 font-display whitespace-nowrap text-[15px] font-medium transition-colors hover:border-[#0a0a0a]/40 hover:bg-[#f4f4f2] md:px-[30px]"
+              className="h-[54px] shrink-0 rounded-full border border-white/16 bg-white/3 px-5 font-display whitespace-nowrap text-[15px] font-medium text-white transition-colors hover:border-white/35 hover:bg-white/8 md:px-[24px]"
             >
               Не цікаво
             </button>
@@ -219,7 +223,7 @@ export function CrossPromo({ target }: { target: Target }) {
         </div>
 
         {/* dark panel */}
-        <div className="relative order-1 overflow-hidden rounded-[22px] bg-[#0a0a0a] p-5 text-white md:order-2 md:rounded-[24px] md:p-9">
+        <div className="relative order-1 overflow-hidden rounded-[22px] bg-[#131316] p-5 text-white ring-1 ring-white/6 ring-inset md:order-2 md:rounded-[24px] md:p-9">
           <div aria-hidden="true" className="pointer-events-none absolute -right-[160px] -bottom-[160px] h-[420px] w-[520px] rounded-full bg-[radial-gradient(closest-side,rgba(174,238,5,0.55),rgba(174,238,5,0.12)_55%,transparent)] blur-[10px]" />
           <div className="relative">
             <p className="font-pixel text-[9px] text-white/55 uppercase md:text-[10px]">{c.kicker}</p>
@@ -239,7 +243,7 @@ export function CrossPromo({ target }: { target: Target }) {
           type="button"
           onClick={() => close()}
           aria-label="Закрити"
-          className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-white/90 text-[#0a0a0a] shadow-sm transition-colors hover:bg-white md:top-6 md:right-auto md:left-[calc(100%-500px)] md:bg-[#f4f4f2] md:shadow-none md:hover:bg-[#ebebe8]"
+          className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-white/7 text-white ring-1 ring-white/8 backdrop-blur transition-colors hover:bg-white/14 md:top-6 md:right-auto md:left-[calc(100%-500px)]"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
