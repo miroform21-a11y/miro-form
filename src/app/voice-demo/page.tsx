@@ -1,5 +1,7 @@
 import VoiceDemo from "@/components/voice/VoiceDemo";
 
-export default function VoiceDemoPage() {
-  return <VoiceDemo />;
+/** `/voice-demo?a=sto|salon|kt|vet` opens just that assistant; no parameter — all of them. */
+export default async function VoiceDemoPage({ searchParams }: { searchParams: Promise<{ a?: string | string[] }> }) {
+  const { a } = await searchParams;
+  return <VoiceDemo only={typeof a === "string" ? a : undefined} />;
 }

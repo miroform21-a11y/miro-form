@@ -184,16 +184,15 @@ export function VHero() {
 
       <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-5 pt-3 pb-11 text-center md:pt-10 md:pb-[60px] lg:pt-[54px] lg:pb-[85px]">
         <SectionTag tone="dark" className="max-md:!gap-[12px] max-md:!pt-[9px] max-md:!pr-3 max-md:!pb-2 max-md:!pl-[14px] max-md:!text-[9.84px]">
-          Голосовий AI-асистент
+          Для салонів, СТО і клінік
         </SectionTag>
         <h1 className="mt-[21px] font-display text-[36px] leading-[1.05] font-medium tracking-[-0.04em] text-white md:mt-[25px] md:text-[56px] lg:text-[84px]">
-          Бере трубку
+          Голосовий
           <br />
-          і записує <br className="md:hidden" />
-          клієнтів
+          AI-асистент
         </h1>
-        <p className="mt-4 max-w-[350px] font-body text-[16px] leading-[1.55] text-white/62 md:mt-6 md:max-w-[640px] md:text-[17px] lg:mt-[42px] lg:text-[18px]">
-          AI-адміністратор відповідає на дзвінки живим голосом 24/7, знає ціни й вільні вікна, записує клієнта й одразу надсилає запис вам.
+        <p className="mt-4 max-w-[350px] font-body text-[16px] leading-[1.55] text-balance text-white/62 md:mt-6 md:max-w-[640px] md:text-[17px] lg:mt-[42px] lg:text-[18px]">
+          Бере трубку замість вас 24/7: відповідає клієнтам живим голосом, називає ціни й вільні вікна, записує в календар і одразу надсилає запис вам.
         </p>
 
         {/* call bar: starts the live demo call with the «АвтоДім» assistant */}

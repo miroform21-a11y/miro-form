@@ -1,6 +1,7 @@
 import type { Locale } from "@/i18n/locale";
 import { getPublishedOrBuiltIn } from "@/server/cms/published";
 import type { AgentSite } from "./sites";
+import { VOICE_KNOWLEDGE } from "./voice";
 
 /** Sections of the published site the agent may answer from (forms, SEO, privacy texts are left out). */
 const SECTIONS = ["hero", "services", "works", "about", "facts", "process", "pricing", "reviews", "faq", "contact", "footer", "ai"] as const;
@@ -38,5 +39,5 @@ export async function knowledgeFor(site: AgentSite, locale: Locale): Promise<str
   const note = pricesHidden
     ? "\n\nЦіни на сайті зараз приховані: не називай сум, скажи, що вартість рахуємо під задачу після короткого брифу."
     : "";
-  return JSON.stringify(picked) + note;
+  return JSON.stringify(picked) + note + "\n\n" + VOICE_KNOWLEDGE;
 }

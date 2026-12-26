@@ -3,12 +3,12 @@ import { withinRateLimit } from "@/lib/server/limits";
 import { sendToTelegram } from "@/lib/server/telegram";
 
 /**
- * Voice-assistant demo (ElevenLabs agents «АвтоДім» / «Лумі»): the agent calls this tool when it books
+ * Voice-assistant demo (ElevenLabs agents «АвтоДім», «Лумі», «Дент Скан», «Лапа»): the agent calls this tool when it books
  * the caller, and the booking arrives in our Telegram — so a demo call ends like a real one. Demo only:
  * no calendar, rate-limited, plain text.
  */
 
-const BUSINESS: Record<string, string> = { sto: "Автосервіс «АвтоДім»", salon: "Салон краси «Лумі»", dent: "Стоматологія «Дент Плюс»" };
+const BUSINESS: Record<string, string> = { sto: "Автосервіс «АвтоДім»", salon: "Салон краси «Лумі»", dent: "Стоматологія «Дент Плюс»", kt: "Центр КТ «Дент Скан»", vet: "Ветклініка «Лапа»" };
 
 const clip = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "");
 
@@ -30,6 +30,7 @@ export async function POST(request: Request) {
     `Коли: ${when}`,
     clip(b.phone, 40) && `Телефон: ${clip(b.phone, 40)}`,
     clip(b.car, 80) && `Авто: ${clip(b.car, 80)}`,
+    clip(b.pet, 120) && `Тварина: ${clip(b.pet, 120)}`,
     clip(b.master, 80) && `Майстер: ${clip(b.master, 80)}`,
     clip(b.price, 40) && `Вартість: ${clip(b.price, 40)}`,
     clip(b.note, 300) && `Коментар: ${clip(b.note, 300)}`,
