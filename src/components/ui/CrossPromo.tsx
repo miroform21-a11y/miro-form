@@ -10,14 +10,15 @@ import { useCallback, useEffect, useRef, useState } from "react";
  */
 type Target = "voice" | "voice-from-chat" | "chat";
 
-const VOICE_URL = "/holosovyi-asystent";
+/** voice popups land on the live demo-call block */
+const VOICE_URL = "/holosovyi-asystent#demo";
 const CHAT_URL = "/ai-asystent";
 
 const CONTENT: Record<Target, { href: string; title: [string, string]; text: string; kicker: string; stat: string; statNote: [string, string]; art: string; widget: "call" | "chat" }> = {
   voice: {
     href: VOICE_URL,
     title: ["Бере трубку,", "поки ви зайняті"],
-    text: "AI-адміністратор відповідає на дзвінки, записує клієнтів і одразу надсилає запис вам.",
+    text: "AI-адміністратор відповідає на дзвінки, записує клієнта й надсилає запис вам.",
     kicker: "На лінії",
     stat: "24/7",
     statNote: ["без вихідних, обідів", "і пропущених дзвінків"],
@@ -180,7 +181,7 @@ export function CrossPromo({ target }: { target: Target }) {
             className={`absolute top-0 left-[8%] h-px w-[60%] bg-[linear-gradient(90deg,transparent,rgba(174,238,5,0.8),transparent)] transition-[transform,opacity] delay-200 duration-[1200ms] ease-out ${open ? "translate-x-0 opacity-100" : "-translate-x-1/3 opacity-0"}`}
           />
         </div>
-        <Image src={c.art} alt="" aria-hidden="true" width={400} height={400} className="pointer-events-none absolute -top-[54px] -right-[10px] w-[110px] select-none md:-top-[86px] md:-right-[16px] md:w-[200px]" />
+        <Image src={c.art} alt="" aria-hidden="true" width={400} height={400} className="pointer-events-none absolute -top-[104px] -right-[104px] w-[220px] select-none md:-top-[86px] md:-right-[16px] md:w-[200px]" />
 
         {/* text */}
         <div className="order-2 px-4 pt-6 pb-4 md:order-1 md:px-11 md:pt-[86px] md:pb-[70px]">
@@ -193,7 +194,7 @@ export function CrossPromo({ target }: { target: Target }) {
             <br />
             {c.title[1]}
           </h2>
-          <p className="mt-3 max-w-[400px] font-body text-[15px] leading-[1.55] text-white/60 md:mt-[18px] md:text-[16px]">{c.text}</p>
+          <p className="mt-3 max-w-[400px] font-body text-[15px] leading-[1.55] text-balance text-white/60 md:mt-[18px] md:text-[16px]">{c.text}</p>
           <div className="mt-6 flex gap-2.5 md:mt-9">
             <a
               ref={goRef}
@@ -243,7 +244,7 @@ export function CrossPromo({ target }: { target: Target }) {
           type="button"
           onClick={() => close()}
           aria-label="Закрити"
-          className="absolute top-4 right-4 z-10 grid size-11 place-items-center rounded-full bg-white/7 text-white ring-1 ring-white/8 backdrop-blur transition-colors hover:bg-white/14 md:top-6 md:right-auto md:left-[calc(100%-500px)]"
+          className="absolute top-4 right-[76px] z-10 grid size-11 place-items-center rounded-full bg-white/7 text-white ring-1 ring-white/8 backdrop-blur transition-colors hover:bg-white/14 md:top-6 md:right-auto md:left-[calc(100%-500px)]"
         >
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
             <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
