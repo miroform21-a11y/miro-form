@@ -125,7 +125,7 @@ export function VFeatures() {
               <br />
               {c.title[1]}
             </h3>
-            <p className={`mt-3 font-body text-[14.5px] leading-[1.5] ${c.dark ? "text-ink-2/65" : "text-white/55"}`}>{c.text}</p>
+            <p className={`mt-3 font-body text-[13.5px] leading-[1.5] md:text-[14.5px] ${c.dark ? "text-ink-2/65" : "text-white/55"}`}>{c.text}</p>
           </Reveal>
         ))}
       </ul>

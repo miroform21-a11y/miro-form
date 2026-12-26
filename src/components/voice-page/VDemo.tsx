@@ -199,6 +199,7 @@ export function VDemo() {
         titleClassName={h2OnDark}
         lead="Живий голос, правильні наголоси й коротко по суті. Подзвоніть демо-асистенту прямо з телефона."
         leadWidth={403}
+        leadMobile={<>Живий голос, правильні наголоси<br />й коротко по суті. Подзвоніть демо-асистенту прямо з телефона.</>}
       />
 
       <div className="mt-8 grid grid-cols-1 gap-8 md:mt-12 lg:mt-[60px] lg:grid-cols-[520px_1fr] lg:gap-[64px]">

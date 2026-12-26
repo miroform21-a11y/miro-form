@@ -80,7 +80,7 @@ function TgWindow() {
               <span className="mt-1 block font-body text-[10.5px] text-white/45">1:38 · запис розмови</span>
             </span>
           </div>
-          <p className="rounded-[14px] bg-white/7 p-3 font-body text-[12px] leading-[1.5] text-white/80">Коротко: стук спереду під час руху. Діагностика 400 грн, безкоштовно, якщо ремонт у вас. Клієнт погодився.</p>
+          <p className="rounded-[14px] bg-white/7 p-3 font-body text-[9.5px] leading-[1.5] text-white/80 max-md:px-2 md:text-[12px]">Коротко: стук спереду під час руху. Діагностика 400 грн, безкоштовно, якщо ремонт у вас. Клієнт погодився.</p>
         </div>
       </div>
     </div>
@@ -103,7 +103,7 @@ export function VLaunch() {
         }
         titleClassName={h2OnDark}
         lead="Достатньо посилання на ваш сайт — послуги, ціни й графік зберемо самі. Решту уточнимо в Telegram."
-        leadWidth={403}
+        leadWidth={320}
       />
 
       <Reveal className="mt-8 rounded-[28px] border border-white/8 bg-[#111] p-4 md:mt-12 md:p-6 lg:mt-[60px] lg:rounded-[32px] lg:p-[40px]">

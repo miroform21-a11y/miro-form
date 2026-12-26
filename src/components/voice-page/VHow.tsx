@@ -2,10 +2,10 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHead, Sheet, h2OnSheet } from "./parts";
 
 const STEPS = [
-  { t: ["Клієнт", "дзвонить"], d: "На ваш звичайний номер. Для клієнта нічого не міняється.", icon: "phone" },
-  { t: ["Ви не", "берете"], d: "Зайнято чи вже вечір — після 3 гудків іде на асистента.", icon: "missed" },
-  { t: ["Асистент", "говорить"], d: "Відповідає живим голосом, називає ціну й час, записує.", icon: "mic" },
-  { t: ["Запис", "у календар"], d: "Ім’я, телефон, послуга й час. Вам одразу сповіщення.", icon: "cal" },
+  { t: ["Клієнт", "дзвонить"], d: "На ваш звичайний номер.|Для клієнта нічого не міняється.", icon: "phone" },
+  { t: ["Ви не", "берете"], d: "Зайнято чи вже вечір —|після 3 гудків іде на асистента.", icon: "missed" },
+  { t: ["Асистент", "говорить"], d: "Відповідає живим голосом,|називає ціну й час, записує.", icon: "mic" },
+  { t: ["Запис", "у календар"], d: "Ім’я, телефон, послуга й час.|Вам одразу сповіщення.", icon: "cal" },
 ] as const;
 
 const TIMELINE = [
@@ -68,7 +68,7 @@ export function VHow() {
           return (
             <Reveal as="li" key={s.icon} delay={i * 80} className="relative">
               <div
-                className={`flex h-full flex-col rounded-[24px] p-5 md:min-h-[280px] md:p-[30px] lg:min-h-[300px] ${
+                className={`flex h-full flex-col rounded-[24px] p-5 md:min-h-[280px] md:p-[30px] lg:min-h-[300px] lg:px-[24px] ${
                   last ? "bg-[linear-gradient(160deg,#ffffff_20%,#e4e2fb)] text-ink-2 shadow-[0_10px_30px_rgba(90,80,200,0.08)]" : "bg-ink-2 text-white"
                 }`}
               >
@@ -80,7 +80,7 @@ export function VHow() {
                   <br />
                   {s.t[1]}
                 </h3>
-                <p className={`mt-3 font-body text-[15px] leading-[1.5] ${last ? "text-ink-2/62" : "text-white/55"}`}>{s.d}</p>
+                <p className={`mt-3 font-body text-[15px] leading-[1.5] ${last ? "text-ink-2/62" : "text-white/55"}`}>{s.d.split("|").map((part, j) => (j === 0 ? part : <span key={j}><br className="md:hidden" /><span className="max-md:hidden"> </span>{part}</span>))}</p>
               </div>
               {!last && (
                 <span aria-hidden="true" className="absolute top-1/2 -right-[31px] z-10 hidden size-[22px] -translate-y-1/2 place-items-center rounded-full bg-lime text-ink-2 lg:grid">

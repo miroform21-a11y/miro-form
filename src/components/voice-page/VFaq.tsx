@@ -83,7 +83,7 @@ export function VFaq() {
                 </button>
                 <div id={id} className={`grid transition-[grid-template-rows] duration-400 ease-(--ease-smooth) ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
                   <div className="overflow-hidden" inert={!isOpen}>
-                    <p className="max-w-[642px] pr-5 pb-6 pl-[42px] font-body text-[15px] leading-[1.55] text-white/62 md:pr-[30px] md:pb-7 md:pl-20 md:text-[15.5px] lg:pl-[88px]">{item.a.replace(/ (\S+)$/, "\u00a0$1")}</p>
+                    <p className="max-w-[642px] pr-5 lg:max-w-[758px] pb-6 pl-[42px] font-body text-[15px] leading-[1.55] text-white/62 md:pr-[30px] md:pb-7 md:pl-20 md:text-[15.5px] lg:pl-[88px]">{item.a.replace(/ (\S+)$/, "\u00a0$1")}</p>
                   </div>
                 </div>
               </Reveal>

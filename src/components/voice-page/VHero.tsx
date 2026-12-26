@@ -73,7 +73,7 @@ export function VHero() {
       <Parallax speed={0.1} className="absolute top-[96px] left-[-44px] z-0 w-[104px] md:top-[330px] md:left-[-34px] md:w-[150px] lg:top-[480px] lg:left-[calc(50%-640px)] lg:w-[210px]">
         <Image src="/images/ai/asterisk.png" alt="" width={559} height={679} priority className="float w-full select-none" />
       </Parallax>
-      <Image src="/images/ai/glass-star.png" alt="" aria-hidden="true" width={740} height={741} priority className="float pointer-events-none absolute top-[104px] left-[calc(100%-88px)] z-0 w-[140px] select-none [animation-delay:-3s] md:hidden" />
+      <Image src="/images/ai/glass-star.png" alt="" aria-hidden="true" width={740} height={741} priority className="float pointer-events-none absolute top-[112px] left-[calc(100%-70px)] z-0 w-[112px] select-none [animation-delay:-3s] md:hidden" />
       <Parallax speed={0.16} className="absolute z-0 max-md:hidden md:top-[60px] md:left-[calc(50%+250px)] md:w-[160px] lg:top-[293px] lg:left-[calc(50%+400px)] lg:w-[300px]">
         <Image src="/images/ai/glass-star.png" alt="" width={740} height={741} priority className="float w-full select-none [animation-delay:-3s]" />
       </Parallax>
