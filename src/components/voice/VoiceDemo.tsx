@@ -13,7 +13,7 @@ export const DEMOS = [
   {
     key: "salon",
     agentId: "agent_6701mapee97cffzr9zgadftrpph8",
-    title: "Салон краси «Лумі»",
+    title: "Салон краси «Glow Room»",
     hint: "Запишіться на манікюр, покриття чи нарощування",
   },
   {
@@ -25,7 +25,7 @@ export const DEMOS = [
   {
     key: "vet",
     agentId: "agent_6301masrsr07fcfar6f2d66k0mg3",
-    title: "Ветклініка «Лапа»",
+    title: "Ветклініка «ВетСвіт»",
     hint: "Запишіть кота чи собаку на прийом, щеплення або аналізи",
   },
 ];
