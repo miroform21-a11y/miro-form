@@ -41,7 +41,7 @@ function Calendar() {
           {DAYS.map((_, d) => (
             <div key={d} className={`relative ${d === 0 || d === 4 ? "max-md:hidden" : ""}`}>
               {EVENTS.filter((e) => e[0] === d).map(([, start, len, label]) => (
-                <span key={label} className="absolute inset-x-0 overflow-hidden rounded-[8px] bg-white/8 px-2 py-1.5 font-body text-[10px] leading-[1.3] text-white/55 md:text-[11px]" style={{ top: start * ROW + 4, height: len * ROW - 6 }}>
+                <span key={label} className={`absolute inset-x-0 overflow-hidden rounded-[8px] bg-white/8 px-2 font-body text-[10px] leading-[1.25] text-white/55 md:text-[11px] ${len < 1 ? "flex items-center truncate whitespace-nowrap" : "py-1.5 [overflow-wrap:anywhere]"}`} style={{ top: start * ROW + 4, height: len * ROW - 6 }}>
                   {label}
                 </span>
               ))}
