@@ -49,10 +49,10 @@ const TRACKS: {
     metaShort: ["Центр КТ «Дент Скан»", "реальний дзвінок"],
     quote: "«Чекаємо вас завтра о 9:00 за адресою: вулиця Соборна, 12.»",
     quoteM: ["«Чекаємо вас завтра о 9:00", "за адресою: вулиця Соборна, 12.»"],
-    len: "1:00",
+    len: "0:55",
     color: "#ff5c39",
-    src: "/audio/voice/dentscan-shchelepa.mp3?v=3",
-    sec: 60,
+    src: "/audio/voice/dentscan-shchelepa.mp3?v=4",
+    sec: 55,
     peaks: KT_PEAKS,
   },
   {
@@ -245,7 +245,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 41 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 36 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
