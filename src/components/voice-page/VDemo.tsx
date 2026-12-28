@@ -73,27 +73,33 @@ function Cover() {
       </span>
 
       {/* ringing phone */}
-      <div className="relative mx-auto mt-10 grid size-[200px] place-items-center md:absolute md:top-1/2 md:right-[60px] md:mt-0 md:-translate-y-[60%] lg:static lg:mt-14 lg:translate-y-0">
-        <span aria-hidden="true" className={`absolute inset-0 rounded-full border border-white/25 ${live || busy ? "ring-wave" : ""}`} />
-        <span aria-hidden="true" className={`absolute inset-[30px] rounded-full border border-white/35 ${live || busy ? "ring-wave [animation-delay:0.6s]" : ""}`} />
+      <div className="relative mx-auto grid size-[200px] max-md:my-auto place-items-center md:absolute md:top-1/2 md:right-[60px] md:mt-0 md:-translate-y-[60%] lg:static lg:mt-14 lg:translate-y-0">
+        {[0, 1, 2].map((k) => (
+          <span
+            key={k}
+            aria-hidden="true"
+            className={`absolute inset-[64px] rounded-full border-[1.5px] ${live || busy ? "ring-out-fast border-white/60" : "ring-out border-white/45"}`}
+            style={{ animationDelay: `${k * (live || busy ? 0.6 : 0.9)}s` }}
+          />
+        ))}
         <button
           type="button"
           onClick={call.toggle}
           aria-label={live ? "Завершити дзвінок" : "Подзвонити демо-боту"}
           className={`relative grid size-[72px] place-items-center rounded-full shadow-[0_12px_40px_rgba(0,0,0,0.35)] transition-transform duration-300 hover:scale-105 ${live ? "bg-[#ff5c39] text-white" : "bg-white text-ink-2"}`}
         >
-          {live ? <HangUpIcon size={28} /> : <PhoneIcon size={26} />}
+          {live ? <HangUpIcon size={28} /> : <span className={busy ? "" : "phone-shake"}><PhoneIcon size={26} /></span>}
         </button>
       </div>
 
-      <div className="mt-auto">
+      <div className="md:mt-auto">
         <h3 className="font-display text-[30px] leading-[1.1] font-semibold tracking-[-0.03em] text-white md:max-w-[300px] md:text-[34px] lg:max-w-none lg:text-[38px]">
           Подзвоніть
           <br />
           демо-боту
         </h3>
         <p className="mt-3 font-body text-[15px] leading-[1.5] text-white/75" aria-live="polite">
-          {hint || "Спитайте про ремонт, ціни чи вільний час."}
+          {hint || "Спитайте про ремонт, ціни чи вільний час."}
         </p>
         <button
           type="button"
