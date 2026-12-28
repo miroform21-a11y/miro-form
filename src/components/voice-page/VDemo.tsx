@@ -25,10 +25,10 @@ const TRACKS: {
     metaShort: ["СТО «АвтоДім»", "реальний дзвінок"],
     quote: "«Записую на завтра о 9:30: Sprinter 416, масло й діагностика ходової.»",
     quoteM: ["«Записую на завтра о 9:30:", "Sprinter 416, масло й ходова.»"],
-    len: "1:41",
+    len: "1:28",
     color: "#8b7bff",
-    src: "/audio/voice/avtodim-maslo-hodova.mp3?v=3",
-    sec: 101,
+    src: "/audio/voice/avtodim-maslo-hodova.mp3?v=4",
+    sec: 88,
     peaks: MASLO_PEAKS,
   },
   {
@@ -245,7 +245,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 54 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 41 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
