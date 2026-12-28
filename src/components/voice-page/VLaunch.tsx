@@ -80,7 +80,7 @@ function TgWindow() {
               <span className="mt-1 block font-body text-[10.5px] text-white/45">1:38 · запис розмови</span>
             </span>
           </div>
-          <p className="rounded-[14px] bg-white/7 p-3 font-body text-[9.5px] leading-[1.5] text-white/80 max-md:px-2 md:text-[12px]">Коротко: стук спереду під час руху. Діагностика 400 грн, безкоштовно, якщо ремонт у вас. Клієнт погодився.</p>
+          <p className="rounded-[14px] bg-white/7 p-3 font-body text-[9.5px] leading-[1.5] text-white/80 max-md:px-2 md:text-[12px]">Коротко: стук спереду під час руху. Діагностика ходової 400 грн, ремонт оплачується окремо. Клієнт погодився.</p>
         </div>
       </div>
     </div>
