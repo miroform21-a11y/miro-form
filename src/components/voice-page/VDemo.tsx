@@ -37,10 +37,10 @@ const TRACKS: {
     metaShort: ["Ветклініка «ВетСвіт»", "реальний дзвінок"],
     quote: "«Сьогодні о 19:00 вільно: терапевт і УЗД для Лаки, бронюю для вас.»",
     quoteM: ["«Сьогодні о 19:00 вільно:", "терапевт і УЗД для Лаки.»"],
-    len: "1:09",
+    len: "1:08",
     color: "#4d7cff",
-    src: "/audio/voice/vetsvit-laki.mp3?v=3",
-    sec: 69,
+    src: "/audio/voice/vetsvit-laki.mp3?v=4",
+    sec: 68,
     peaks: LAKI_PEAKS,
   },
   {
@@ -245,7 +245,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 36 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 35 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
