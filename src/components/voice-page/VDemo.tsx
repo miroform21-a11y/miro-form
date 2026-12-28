@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { Reveal } from "@/components/ui/Reveal";
 import { DarkSection, SectionHead, PhoneIcon, HangUpIcon, PlayIcon, h2OnDark } from "./parts";
 import { CALL_STARTED_EVENT, callHint, useDemoCall } from "./call";
-import { DIAG_PEAKS, MASLO_PEAKS } from "./peaks";
+import { LAKI_PEAKS, MASLO_PEAKS } from "./peaks";
 
-/** 01 and 02 are real calls to the «АвтоДім» demo (phone numbers muted); 03–04 are placeholders that play 01 for now. */
+/** 01 (СТО «АвтоДім») and 02 (ветклініка «ВетСвіт») are real demo calls, phone numbers muted; 03–04 are placeholders that play 01 for now. */
 const TRACKS: {
   title: string;
   meta: string;
@@ -20,28 +20,28 @@ const TRACKS: {
   peaks?: readonly number[];
 }[] = [
   {
-    title: "Діагностика ходової",
-    meta: "СТО «АвтоДім» · реальний дзвінок",
-    metaShort: ["СТО «АвтоДім»", "реальний дзвінок"],
-    quote: "«Діагностика ходової — 400 грн. Післязавтра є 10:00 і 14:00.»",
-    quoteM: ["«Діагностика — 400 грн.", "Післязавтра є 10:00 і 14:00.»"],
-    len: "1:38",
-    color: "#8b7bff",
-    src: "/audio/voice/avtodim-diagnostyka.mp3",
-    sec: 98,
-    peaks: DIAG_PEAKS,
-  },
-  {
     title: "Масло й ходова",
     meta: "СТО «АвтоДім» · реальний дзвінок",
     metaShort: ["СТО «АвтоДім»", "реальний дзвінок"],
     quote: "«Записую на завтра о 9:30: Sprinter 416, масло й діагностика ходової.»",
     quoteM: ["«Записую на завтра о 9:30:", "Sprinter 416, масло й ходова.»"],
     len: "1:43",
-    color: "#4d7cff",
+    color: "#8b7bff",
     src: "/audio/voice/avtodim-maslo-hodova.mp3",
     sec: 103,
     peaks: MASLO_PEAKS,
+  },
+  {
+    title: "Собака на огляд",
+    meta: "Ветклініка «ВетСвіт» · реальний дзвінок",
+    metaShort: ["Ветклініка «ВетСвіт»", "реальний дзвінок"],
+    quote: "«Сьогодні о 19:00 вільно: терапевт і УЗД для Лаки, бронюю для вас.»",
+    quoteM: ["«Сьогодні о 19:00 вільно:", "терапевт і УЗД для Лаки.»"],
+    len: "1:11",
+    color: "#4d7cff",
+    src: "/audio/voice/vetsvit-laki.mp3",
+    sec: 71,
+    peaks: LAKI_PEAKS,
   },
   {
     title: "Запис на манікюр",
@@ -242,7 +242,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 5 хв 23 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 56 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
