@@ -4,13 +4,21 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { Reveal } from "@/components/ui/Reveal";
 import { DarkSection, SectionHead, PhoneIcon, HangUpIcon, PlayIcon, h2OnDark } from "./parts";
 import { CALL_STARTED_EVENT, callHint, useDemoCall } from "./call";
-import { DIAG_PEAKS } from "./peaks";
+import { DIAG_PEAKS, MASLO_PEAKS } from "./peaks";
 
-const AUDIO_SRC = "/audio/voice/avtodim-diagnostyka.mp3";
-const AUDIO_LEN = 98;
-
-/** 01 is a real call to the «АвтоДім» demo (recorded 25.12, phone number muted); the rest are placeholders that play it for now. */
-const TRACKS = [
+/** 01 and 02 are real calls to the «АвтоДім» demo (phone numbers muted); 03–04 are placeholders that play 01 for now. */
+const TRACKS: {
+  title: string;
+  meta: string;
+  metaShort: [string, string];
+  quote: string;
+  quoteM: [string, string];
+  len: string;
+  color: string;
+  src?: string;
+  sec?: number;
+  peaks?: readonly number[];
+}[] = [
   {
     title: "Діагностика ходової",
     meta: "СТО «АвтоДім» · реальний дзвінок",
@@ -19,15 +27,21 @@ const TRACKS = [
     quoteM: ["«Діагностика — 400 грн.", "Післязавтра є 10:00 і 14:00.»"],
     len: "1:38",
     color: "#8b7bff",
+    src: "/audio/voice/avtodim-diagnostyka.mp3",
+    sec: 98,
+    peaks: DIAG_PEAKS,
   },
   {
-    title: "Тест-драйв",
-    meta: "Автосалон «Мотор Плаза» · чоловічий голос",
-    metaShort: ["Автосалон «Мотор Плаза»", "чоловічий голос"],
-    quote: "«Так, Tucson 2024, сірий. Субота, 11:00 — записати вас?»",
-    quoteM: ["«Так, Tucson 2024, сірий.", "Субота, 11:00 — записати вас?»"],
-    len: "1:26",
+    title: "Масло й ходова",
+    meta: "СТО «АвтоДім» · реальний дзвінок",
+    metaShort: ["СТО «АвтоДім»", "реальний дзвінок"],
+    quote: "«Записую на завтра о 9:30: Sprinter 416, масло й діагностика ходової.»",
+    quoteM: ["«Записую на завтра о 9:30:", "Sprinter 416, масло й ходова.»"],
+    len: "1:43",
     color: "#4d7cff",
+    src: "/audio/voice/avtodim-maslo-hodova.mp3",
+    sec: 103,
+    peaks: MASLO_PEAKS,
   },
   {
     title: "Запис на манікюр",
@@ -118,7 +132,7 @@ function Cover() {
 }
 
 /** Waveform of the real recording; click / drag / arrow keys seek. */
-function Wave({ progress, onSeek, color }: { progress: number; onSeek: (p: number) => void; color: string }) {
+function Wave({ progress, onSeek, color, peaks }: { progress: number; onSeek: (p: number) => void; color: string; peaks: readonly number[] }) {
   const ref = useRef<HTMLDivElement>(null);
   const seekAt = (e: PointerEvent<HTMLDivElement>) => {
     const r = ref.current?.getBoundingClientRect();
@@ -146,8 +160,8 @@ function Wave({ progress, onSeek, color }: { progress: number; onSeek: (p: numbe
       onKeyDown={onKey}
       className="mt-4 flex h-[30px] w-full cursor-pointer touch-none items-center gap-[2px] outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime"
     >
-      {DIAG_PEAKS.map((v, i) => {
-        const on = i / DIAG_PEAKS.length < progress;
+      {peaks.map((v, i) => {
+        const on = i / peaks.length < progress;
         return (
           <span
             key={i}
@@ -165,9 +179,11 @@ function Wave({ progress, onSeek, color }: { progress: number; onSeek: (p: numbe
 export function VDemo() {
   const audio = useRef<HTMLAudioElement>(null);
   const firstRow = useRef<HTMLLIElement>(null);
+  const autoplay = useRef(false);
+  const [cur, setCur] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
-  const [dur, setDur] = useState(AUDIO_LEN);
+  const [dur, setDur] = useState(TRACKS[0].sec ?? 0);
 
   useEffect(() => {
     const stop = () => audio.current?.pause();
@@ -175,12 +191,22 @@ export function VDemo() {
     return () => window.removeEventListener(CALL_STARTED_EVENT, stop);
   }, []);
 
-  const play = (fromOther = false) => {
+  /** Placeholder rows (no own recording) play 01 and scroll to it. */
+  const play = (i: number) => {
     const a = audio.current;
     if (!a) return;
-    if (fromOther) firstRow.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    const target = TRACKS[i].src ? i : 0;
+    if (target !== i) firstRow.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (target !== cur) {
+      a.pause();
+      autoplay.current = true;
+      setTime(0);
+      setDur(TRACKS[target].sec ?? 0);
+      setCur(target);
+      return;
+    }
     if (a.paused) void a.play().catch(() => setPlaying(false));
-    else if (!fromOther) a.pause();
+    else if (target === i) a.pause();
   };
   const seek = (p: number) => {
     const a = audio.current;
@@ -216,12 +242,12 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 5 хв 06 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 5 хв 23 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
             ref={audio}
-            src={AUDIO_SRC}
+            src={TRACKS[cur].src}
             preload="metadata"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
@@ -230,17 +256,25 @@ export function VDemo() {
               setTime(0);
             }}
             onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
-            onLoadedMetadata={(e) => setDur(e.currentTarget.duration || AUDIO_LEN)}
+            onLoadedMetadata={(e) => {
+              setDur(e.currentTarget.duration || (TRACKS[cur].sec ?? 0));
+              if (autoplay.current) {
+                autoplay.current = false;
+                void e.currentTarget.play().catch(() => setPlaying(false));
+              }
+            }}
           />
           <ul className="mt-5 border-t border-white/10">
             {TRACKS.map((t, i) => {
               const first = i === 0;
-              const active = first && (playing || time > 0);
+              const isCur = i === cur;
+              const on = isCur && playing;
+              const active = isCur && (playing || time > 0);
               return (
                 <li
                   key={t.title}
                   ref={first ? firstRow : undefined}
-                  className={`relative border-b border-white/10 py-5 pr-1 pl-1 transition-colors md:py-6 md:pr-5 md:pl-5 ${first ? "rounded-t-[4px] bg-[linear-gradient(90deg,rgba(110,92,255,0.22),rgba(110,92,255,0.04)_70%,transparent)]" : "hover:bg-white/[0.03]"}`}
+                  className={`relative border-b border-white/10 py-5 pr-1 pl-1 transition-colors md:py-6 md:pr-5 md:pl-5 ${isCur ? `${first ? "rounded-t-[4px] " : ""}bg-[linear-gradient(90deg,rgba(110,92,255,0.22),rgba(110,92,255,0.04)_70%,transparent)]` : "hover:bg-white/[0.03]"}`}
                 >
                   <div className="flex items-start gap-4 md:gap-7">
                     <span className="w-6 shrink-0 pt-[6px] font-pixel text-[12px]" style={{ color: t.color }}>
@@ -260,15 +294,15 @@ export function VDemo() {
                     <div className="flex shrink-0 flex-col items-center gap-2 md:flex-row-reverse md:gap-4">
                       <button
                         type="button"
-                        onClick={() => play(!first)}
-                        aria-label={first && playing ? `Пауза: ${t.title}` : `Слухати: ${t.title}`}
+                        onClick={() => play(i)}
+                        aria-label={on ? `Пауза: ${t.title}` : `Слухати: ${t.title}`}
                         className="grid size-11 place-items-center rounded-full border-[1.5px] transition-transform duration-300 hover:scale-105"
-                        style={first && playing ? { background: t.color, borderColor: t.color, color: "#0a0a0a" } : { borderColor: t.color, color: t.color }}
+                        style={on ? { background: t.color, borderColor: t.color, color: "#0a0a0a" } : { borderColor: t.color, color: t.color }}
                       >
-                        <PlayIcon playing={first && playing} />
+                        <PlayIcon playing={on} />
                       </button>
                       <span className="font-display text-[12px] font-medium whitespace-nowrap text-white/75 tabular-nums">
-                        {first && active ? (
+                        {active ? (
                           <>
                             {mmss(time)}
                             <span className="max-md:hidden"> / {t.len}</span>
@@ -287,9 +321,9 @@ export function VDemo() {
                     </span>
                     <span className="max-md:hidden">{t.quote}</span>
                   </p>
-                  {first && (
+                  {t.peaks && (
                     <div className="md:pl-[52px]">
-                      <Wave progress={progress} onSeek={seek} color={t.color} />
+                      <Wave progress={isCur ? progress : 0} onSeek={(p) => (isCur ? seek(p) : play(i))} color={t.color} peaks={t.peaks} />
                     </div>
                   )}
                 </li>
