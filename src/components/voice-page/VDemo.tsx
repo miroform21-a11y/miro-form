@@ -4,9 +4,9 @@ import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } fr
 import { Reveal } from "@/components/ui/Reveal";
 import { DarkSection, SectionHead, PhoneIcon, HangUpIcon, PlayIcon, h2OnDark } from "./parts";
 import { CALL_STARTED_EVENT, callHint, useDemoCall } from "./call";
-import { LAKI_PEAKS, MASLO_PEAKS } from "./peaks";
+import { KT_PEAKS, LAKI_PEAKS, MASLO_PEAKS } from "./peaks";
 
-/** 01 (СТО «АвтоДім») and 02 (ветклініка «ВетСвіт») are real demo calls, phone numbers muted; 03–04 are placeholders that play 01 for now. */
+/** 01–03 are real demo calls (СТО, ветклініка, КТ), phone numbers muted; 04 is a placeholder that plays 01 for now. */
 const TRACKS: {
   title: string;
   meta: string;
@@ -44,21 +44,24 @@ const TRACKS: {
     peaks: LAKI_PEAKS,
   },
   {
+    title: "КТ верхньої щелепи",
+    meta: "Центр КТ «Дент Скан» · реальний дзвінок",
+    metaShort: ["Центр КТ «Дент Скан»", "реальний дзвінок"],
+    quote: "«Чекаємо вас завтра о 9:00 за адресою: вулиця Соборна, 12.»",
+    quoteM: ["«Чекаємо вас завтра о 9:00", "за адресою: вулиця Соборна, 12.»"],
+    len: "1:01",
+    color: "#ff5c39",
+    src: "/audio/voice/dentscan-shchelepa.mp3",
+    sec: 61,
+    peaks: KT_PEAKS,
+  },
+  {
     title: "Запис на манікюр",
     meta: "Салон краси «Glow Room» · Катерина, дружній тон",
     metaShort: ["Салон краси «Glow Room»", "Катерина, дружній тон"],
     quote: "«Майстер Юлія — завтра о 17:30, 1 000 грн. Записати?»",
     quoteM: ["«Майстер Юлія — завтра о 17:30,", "1 000 грн. Записати?»"],
     len: "1:04",
-    color: "#ff5c39",
-  },
-  {
-    title: "Гострий біль",
-    meta: "Стоматологія «Дентал Плюс» · жіночий голос",
-    metaShort: ["Стоматологія «Дентал Плюс»", "жіночий голос"],
-    quote: "«Є вікно сьогодні о 18:15 у лікарки Ірини. Записую?»",
-    quoteM: ["«Є вікно сьогодні о 18:15", "у лікарки Ірини. Записую?»"],
-    len: "0:58",
     color: "#aeee05",
   },
 ];
@@ -242,7 +245,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 56 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 59 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
