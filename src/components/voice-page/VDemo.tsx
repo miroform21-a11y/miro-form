@@ -6,7 +6,7 @@ import { DarkSection, SectionHead, PhoneIcon, HangUpIcon, PlayIcon, h2OnDark } f
 import { CALL_STARTED_EVENT, callHint, useDemoCall } from "./call";
 import { KT_PEAKS, LAKI_PEAKS, MASLO_PEAKS } from "./peaks";
 
-/** 01–03 are real demo calls (СТО, ветклініка, КТ), phone numbers muted; 04 is a placeholder that plays 01 for now. */
+/** 01–03 are real demo calls (СТО, ветклініка, КТ), phone numbers beeped, «я віртуальний помічник» cut from the greeting; 04 is a placeholder that plays 01 for now. */
 const TRACKS: {
   title: string;
   meta: string;
@@ -25,10 +25,10 @@ const TRACKS: {
     metaShort: ["СТО «АвтоДім»", "реальний дзвінок"],
     quote: "«Записую на завтра о 9:30: Sprinter 416, масло й діагностика ходової.»",
     quoteM: ["«Записую на завтра о 9:30:", "Sprinter 416, масло й ходова.»"],
-    len: "1:43",
+    len: "1:41",
     color: "#8b7bff",
     src: "/audio/voice/avtodim-maslo-hodova.mp3",
-    sec: 103,
+    sec: 101,
     peaks: MASLO_PEAKS,
   },
   {
@@ -37,10 +37,10 @@ const TRACKS: {
     metaShort: ["Ветклініка «ВетСвіт»", "реальний дзвінок"],
     quote: "«Сьогодні о 19:00 вільно: терапевт і УЗД для Лаки, бронюю для вас.»",
     quoteM: ["«Сьогодні о 19:00 вільно:", "терапевт і УЗД для Лаки.»"],
-    len: "1:11",
+    len: "1:09",
     color: "#4d7cff",
     src: "/audio/voice/vetsvit-laki.mp3",
-    sec: 71,
+    sec: 69,
     peaks: LAKI_PEAKS,
   },
   {
@@ -49,10 +49,10 @@ const TRACKS: {
     metaShort: ["Центр КТ «Дент Скан»", "реальний дзвінок"],
     quote: "«Чекаємо вас завтра о 9:00 за адресою: вулиця Соборна, 12.»",
     quoteM: ["«Чекаємо вас завтра о 9:00", "за адресою: вулиця Соборна, 12.»"],
-    len: "1:01",
+    len: "1:00",
     color: "#ff5c39",
     src: "/audio/voice/dentscan-shchelepa.mp3",
-    sec: 61,
+    sec: 60,
     peaks: KT_PEAKS,
   },
   {
@@ -245,7 +245,7 @@ export function VDemo() {
         <Reveal delay={100}>
           <div className="flex items-baseline justify-between gap-4 max-md:flex-col max-md:gap-1">
             <h3 className="font-display text-[18px] font-semibold tracking-[-0.01em] text-white">Записи реальних дзвінків</h3>
-            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 59 с</p>
+            <p className="font-body text-[13px] text-white/45">4 записи · 4 хв 54 с</p>
           </div>
           {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
           <audio
